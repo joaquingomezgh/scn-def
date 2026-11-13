@@ -24,7 +24,7 @@ Si el dueño promociona **un solo producto**, es `/oferta`, no este comando. Las
 
 | Campo    | Obligatorio | Ejemplo / regla |
 |----------|-------------|-----------------|
-| `terms`  | sí | Por defecto `"En todas las sucursales o hasta agotar stock."`. Si es sólo en algunas sucursales, nombrarlas usando `src/data/branches.ts`. |
+| `terms`  | no | Por defecto no va: el usuario sacó el renglón "En todas las sucursales o hasta agotar stock". Usarlo sólo si la promo es en algunas sucursales, nombrándolas con `src/data/branches.ts`. |
 | `items`  | sí | Lista de productos, normalmente 6 o 7. Con más de 8 la pared se hace larga: avisá y preguntá si recortar. |
 
 Cada elemento de `items`:

@@ -10,12 +10,11 @@ export type WeeklyItem = {
 };
 
 export type WeeklyOffers = {
-  terms: string;
+  terms?: string; // condición que vale para toda la tanda, por ejemplo si es sólo en algunas sucursales
   items: WeeklyItem[];
 };
 
 export const weeklyOffers: WeeklyOffers | null = {
-  terms: "En todas las sucursales o hasta agotar stock.",
   items: [
     { product: "Pulpa de ternera", price: 39000, unit: "los 2 kilos", image: "/ofertas/pulpa-de-ternera.webp" },
     { product: "Pollo", price: 3800, unit: "el kilo", image: "/ofertas/pollo.webp" },

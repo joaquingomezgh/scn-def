@@ -81,7 +81,9 @@ export default function WeeklyOffers() {
           Ofertas <br />
           de la semana
         </h2>
-        <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-gris">{weekly.terms}</p>
+        {weekly.terms && (
+          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-gris">{weekly.terms}</p>
+        )}
       </div>
 
       {/* Las cartulinas crecen hasta llenar su fila: con 6 o con 7 la pared queda siempre completa */}
