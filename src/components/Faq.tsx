@@ -24,7 +24,7 @@ export default function Faq() {
             Preguntas frecuentes
           </h2>
           <p className="mt-4 max-w-[44ch] leading-relaxed text-gris">
-            Lo que más nos preguntan en el mostrador. Si tu duda no está, escribinos por WhatsApp.
+            Lo que más nos preguntan en el comercio. Si tu duda no está, escribinos por WhatsApp.
           </p>
         </div>
 

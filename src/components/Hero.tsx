@@ -17,7 +17,11 @@ export default function Hero() {
           <h1 className="font-display max-w-[14ch] text-4xl leading-[1.05] font-extrabold sm:text-6xl">
             Carnes de primera calidad.
           </h1>
-          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed text-gris">
+          {/* Lo primero que tiene que leer el cliente: las prioridades de la casa */}
+          <p className="mt-5 max-w-[46ch] text-lg leading-relaxed font-semibold text-tinta">
+            Nuestra prioridad es la calidad, la atención y la higiene.
+          </p>
+          <p className="mt-3 max-w-[46ch] text-lg leading-relaxed text-gris">
             Somos una carnicería de San Francisco, Frontera y Devoto. En nuestras 11 sucursales
             cortamos en el momento lo que te llevás, con el espesor y el peso que necesites.
           </p>

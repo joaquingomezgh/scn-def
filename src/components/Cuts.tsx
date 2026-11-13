@@ -86,7 +86,7 @@ export default function Cuts() {
           Qué llevar según lo que cocines
         </h2>
         <p className="mt-4 max-w-[52ch] leading-relaxed text-gris">
-          Una guía rápida para el mostrador. Si no sabés qué corte pedir, contanos qué vas a
+          Una guía rápida para el comercio. Si no sabés qué corte pedir, contanos qué vas a
           preparar y te recomendamos.
         </p>
 

@@ -49,7 +49,7 @@ export default function Recipes() {
               Las mejores recetas, con nuestros cortes premium
             </h2>
             <p className="mt-6 max-w-[54ch] text-lg leading-relaxed text-gris">
-              Las preparaciones que recomendamos en el mostrador. Cada receta te dice qué corte
+              Las preparaciones que recomendamos en el comercio. Cada receta te dice qué corte
               pedir y cuánto llevar, para que llegues a casa con todo listo.
             </p>
           </div>

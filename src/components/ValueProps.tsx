@@ -9,12 +9,12 @@ const items = [
   {
     Icon: Scale,
     title: "Cortado a tu gusto",
-    text: "Pedí el espesor, el peso y la preparación. Te lo cortamos y pesamos en el mostrador.",
+    text: "Pedí el espesor, el peso y la preparación. Te lo cortamos y pesamos en el comercio.",
   },
   {
     Icon: ShieldCheck,
     title: "Higiene a la vista",
-    text: "Cámaras de frío controladas y mostradores y herramientas que se limpian en cada turno.",
+    text: "Cámaras de frío controladas, y comercios y herramientas que se limpian en cada turno.",
   },
 ];
 
@@ -22,7 +22,7 @@ export default function ValueProps() {
   return (
     <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
       <h2 className="font-display max-w-[20ch] text-2xl font-bold sm:text-4xl">
-        Lo que encontrás en el mostrador
+        Lo que encontrás en el comercio
       </h2>
       <ul className="mt-10 grid gap-8 sm:grid-cols-3">
         {items.map(({ Icon, title, text }) => (

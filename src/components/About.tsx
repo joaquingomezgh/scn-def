@@ -8,7 +8,7 @@ const stats = [
 ];
 
 const milestones = [
-  { year: "2000s", text: "Néstor abre su primer mostrador en Frontera, con una sierra, una balanza y los vecinos de la cuadra como clientes." },
+  { year: "2000s", text: "Néstor abre su primer comercio en Frontera, con una sierra, una balanza y los vecinos de la cuadra como clientes." },
   { year: "2010s", text: "Se suma la familia, cruzamos a San Francisco y la carnicería se multiplica por sus barrios. Después llegamos a Devoto, siempre con el mismo criterio para elegir la carne." },
   { year: "2024", text: "Abrimos Caseros y 9 de Julio, la más nueva. Hoy somos 11 sucursales en 3 ciudades." },
 ];
@@ -20,7 +20,7 @@ const premium = [
   },
   {
     title: "Frío de punta a punta",
-    text: "La carne viaja y descansa en cámara a temperatura controlada, del frigorífico a tu mostrador.",
+    text: "La carne viaja y descansa en cámara a temperatura controlada, del frigorífico a nuestro comercio.",
   },
   {
     title: "Cortes especiales a pedido",
@@ -39,14 +39,14 @@ export default function About() {
             </h2>
             <div className="mt-6 max-w-[52ch] space-y-5 text-lg leading-relaxed text-gris">
               <p>
-                Hace unos 30 años, Supercarnes Néstor empezó en Frontera como un mostrador atendido
+                Hace unos 30 años, Supercarnes Néstor empezó en Frontera como un comercio atendido
                 por su dueño, que conocía a cada cliente por su nombre y sabía qué corte llevaba
                 para el domingo.
               </p>
               <p>
                 Hoy estamos en Frontera, San Francisco y Devoto, y seguimos trabajando igual: el
-                animal entero, cortado en el momento y con gente de oficio del otro lado del
-                mostrador. La vaca de nuestro cartel está ahí para recordarlo.
+                animal entero, cortado en el momento y con gente de oficio atendiendo cada
+                comercio. La vaca de nuestro cartel está ahí para recordarlo.
               </p>
             </div>
 
