@@ -1,5 +1,5 @@
 import Logo from "@/components/Logo";
-import { WHATSAPP_VISIBLE, whatsappLink } from "@/data/contact";
+import { INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_VISIBLE, whatsappLink } from "@/data/contact";
 
 export default function Footer() {
   return (
@@ -23,6 +23,16 @@ export default function Footer() {
             className="font-medium text-tinta hover:text-carmesi"
           >
             {WHATSAPP_VISIBLE}
+          </a>
+          <br />
+          Instagram:{" "}
+          <a
+            href={INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium text-tinta hover:text-carmesi"
+          >
+            @{INSTAGRAM_USUARIO}
           </a>
           <br />© 2026 Supercarnes Néstor
         </p>

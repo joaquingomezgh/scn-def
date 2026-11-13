@@ -1,11 +1,28 @@
 // Fuente única de las sucursales: 11 locales en San Francisco, Frontera y Devoto.
 
+// Provincia y código postal de cada ciudad: completan la dirección que leen Google y los buscadores
+export const CIUDADES = {
+  "San Francisco": { provincia: "Córdoba", codigoPostal: "2400" },
+  Frontera: { provincia: "Santa Fe", codigoPostal: "2438" },
+  Devoto: { provincia: "Córdoba", codigoPostal: "2426" },
+};
+
+export type Ciudad = keyof typeof CIUDADES;
+
+// Un tramo del horario: qué días y en qué turnos abre, con horas de 24 h ("07:30").
+// De acá sale el texto de la página y también el horario que leen los buscadores
+export type Horario = {
+  dias: string; // como se lee en la página
+  diasSchema: string[]; // los mismos días en inglés, como los pide schema.org
+  turnos: [abre: string, cierra: string][];
+};
+
 export type Branch = {
   id: string;
   name: string;
   address: string;
-  city: string;
-  hours: string;
+  city: Ciudad;
+  hours: Horario[];
   lat: number;
   lng: number;
   mapsUrl: string;
@@ -17,7 +34,27 @@ const directions = (lat: number, lng: number) =>
 
 // Horario común a toda la red.
 // Si alguna sucursal llega a tener otro horario, ponérselo aparte.
-export const HORARIO = "7:30 a 13 h y 17:30 a 21 h";
+export const HORARIO: Horario[] = [
+  {
+    dias: "Lunes a sábado",
+    diasSchema: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    turnos: [
+      ["07:30", "13:00"],
+      ["17:30", "21:00"],
+    ],
+  },
+  { dias: "Domingos", diasSchema: ["Sunday"], turnos: [["09:30", "12:30"]] },
+];
+
+// "07:30" → "7:30" y "13:00" → "13"
+const hora = (h: string) => h.replace(/^0/, "").replace(/:00$/, "");
+
+// Un tramo como se lee en la página: "Lunes a sábado de 7:30 a 13 h y de 17:30 a 21 h"
+export const horarioTexto = (h: Horario) =>
+  `${h.dias} de ${h.turnos.map(([abre, cierra]) => `${hora(abre)} a ${hora(cierra)} h`).join(" y de ")}`;
+
+// Todo el horario en una frase: "lunes a sábado de 7:30 a 13 h y de 17:30 a 21 h; domingos de 9:30 a 12:30 h"
+export const horarioFrase = (hs: Horario[]) => hs.map(horarioTexto).join("; ").toLowerCase();
 
 // Coordenadas tomadas de OpenStreetMap: la esquina exacta o la altura de la calle.
 const raw: Omit<Branch, "mapsUrl">[] = [

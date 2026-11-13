@@ -1,10 +1,10 @@
-import { branches, HORARIO } from "@/data/branches";
+import { branches, HORARIO, horarioFrase, type Ciudad } from "@/data/branches";
 
 // Preguntas frecuentes. Están escritas con las palabras que la gente usa al buscar en Google
 // ("carnicería en Frontera", "cuánta carne por persona"). Solo van datos confirmados:
 // si algo cambia (horario, sucursales), se toma de branches.ts y se actualiza solo.
 
-const porCiudad = (city: string) => branches.filter((b) => b.city === city).length;
+const porCiudad = (city: Ciudad) => branches.filter((b) => b.city === city).length;
 
 export type Faq = { question: string; answer: string };
 
@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
   },
   {
     question: "¿Qué horario tienen las sucursales?",
-    answer: `Todas las sucursales abren de ${HORARIO}.`,
+    answer: `El horario es el mismo en todas las sucursales: ${horarioFrase(HORARIO)}.`,
   },
   {
     question: "¿Cómo hago un encargo?",

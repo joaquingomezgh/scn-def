@@ -3,7 +3,7 @@
 import { useState } from "react";
 import dynamic from "next/dynamic";
 import { Clock, MapPin, MessageCircle, Search } from "lucide-react";
-import { branches, HORARIO } from "@/data/branches";
+import { branches, HORARIO, horarioFrase, horarioTexto } from "@/data/branches";
 import { whatsappLink } from "@/data/contact";
 
 // Leaflet necesita `window`, así que el mapa solo se carga en el navegador
@@ -34,8 +34,8 @@ export default function BranchFinder() {
       <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
         <h2 className="font-display text-2xl font-bold sm:text-4xl">Nuestras sucursales</h2>
         <p className="mt-4 max-w-[56ch] leading-relaxed text-gris">
-          Carnicerías en San Francisco y Devoto (Córdoba) y en Frontera (Santa Fe). Todas abren de{" "}
-          {HORARIO}.
+          Carnicerías en San Francisco y Devoto (Córdoba) y en Frontera (Santa Fe). Todas atienden en el mismo horario:{" "}
+          {horarioFrase(HORARIO)}.
         </p>
 
         {/* Todas las sucursales comparten el WhatsApp de la central, que reparte los encargos */}
@@ -123,9 +123,16 @@ export default function BranchFinder() {
                   <p className="mt-1 text-gris">
                     {b.address}, {b.city}
                   </p>
-                  <p className="mt-2 flex items-center gap-2 text-sm">
-                    <Clock className="shrink-0 text-perejil" size={16} aria-hidden />
-                    {b.hours}
+                  <p className="mt-2 flex items-start gap-2 text-sm">
+                    <Clock className="mt-0.5 shrink-0 text-perejil" size={16} aria-hidden />
+                    {/* Un renglón por tramo: lunes a sábado y domingos */}
+                    <span>
+                      {b.hours.map((h) => (
+                        <span key={h.dias} className="block">
+                          {horarioTexto(h)}
+                        </span>
+                      ))}
+                    </span>
                   </p>
                 </div>
                 <div className="flex gap-2">
