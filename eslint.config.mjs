@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     // Salida generada por el build de Cloudflare
     ".open-next/**",
     ".wrangler/**",
+    // Perfiles de Chrome para renderizar piezas de marketing: traen código de extensiones que no es nuestro
+    "chrome-prof-*/**",
   ]),
 ]);
 
