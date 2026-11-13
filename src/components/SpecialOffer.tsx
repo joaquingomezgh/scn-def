@@ -34,20 +34,23 @@ function Poster({ offer }: { offer: Offer }) {
       </p>
       <p className="mt-3 max-w-[30ch] leading-snug text-gris">{offer.detail}</p>
 
-      <p className="mt-6 flex items-start text-carmesi">
+      {/* La cantidad, bien visible y antes del precio */}
+      <p className="mt-6">
+        <span className="inline-block -rotate-2 bg-carmesi px-2.5 py-0.5 text-xl font-black text-white uppercase sm:text-2xl">
+          {offer.unit}
+        </span>
+      </p>
+      <p className="mt-2 flex items-start text-carmesi">
         <span className="mt-[0.35em] text-3xl font-black sm:text-4xl">$</span>
         <span className={`${NARROW} text-[7.5rem] leading-[0.85] font-black tabular-nums sm:text-[9rem]`}>
           {pesos.format(offer.price)}
         </span>
       </p>
-      <p className="mt-2 flex items-baseline justify-between gap-4 border-t-2 border-tinta pt-3 font-semibold">
-        <span className="text-lg">{offer.unit}</span>
-        {offer.before && (
-          <span className="text-gris">
-            Antes <s className="tabular-nums">${pesos.format(offer.before)}</s>
-          </span>
-        )}
-      </p>
+      {offer.before && (
+        <p className="mt-2 border-t-2 border-tinta pt-3 font-semibold text-gris">
+          Antes <s className="tabular-nums">${pesos.format(offer.before)}</s>
+        </p>
+      )}
 
       {off > 0 && (
         <div className="absolute -top-9 -right-5 size-24 rotate-12 sm:-right-9 sm:size-28">

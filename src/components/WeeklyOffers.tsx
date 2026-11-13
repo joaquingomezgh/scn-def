@@ -52,13 +52,19 @@ function Paper({ item, index }: { item: WeeklyItem; index: number }) {
       </h4>
       {item.note && <p className="mt-1.5 text-sm leading-snug opacity-80">{item.note}</p>}
 
-      <p className="mt-auto flex items-start pt-4 font-black">
+      {/* La cantidad va arriba del precio, en un cartelito fluo: así se lee antes que el número
+          y nadie se asusta con un precio de 2 kilos creyendo que es por uno */}
+      <p className="mt-auto pt-4">
+        <span className="inline-block -rotate-2 bg-fluo px-2 py-0.5 text-[min(10cqw,1.5rem)] leading-tight font-black text-tinta uppercase shadow-[0_2px_4px_rgb(43_34_32/0.25)]">
+          {item.unit}
+        </span>
+      </p>
+      <p className="mt-2 flex items-start font-black">
         <span className="mt-[0.3em] text-[min(13cqw,2rem)] leading-none">$</span>
         <span className={`${NARROW} text-[min(37cqw,5.5rem)] leading-[0.9] tabular-nums`}>
           {pesos.format(item.price)}
         </span>
       </p>
-      <p className="mt-2 border-t-2 border-current pt-2 text-sm font-semibold sm:text-base">{item.unit}</p>
     </li>
   );
 }
