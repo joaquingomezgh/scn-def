@@ -1,12 +1,11 @@
 import { branches, CIUDADES } from "@/data/branches";
-import { INSTAGRAM_URL, WHATSAPP_CENTRAL } from "@/data/contact";
+import { INSTAGRAM_URL } from "@/data/contact";
 import { SITE_URL } from "@/data/site";
 
 // La empresa y sus sucursales, en el formato de schema.org que leen Google y los buscadores.
 // Todo sale de branches.ts y contact.ts: al sumar una sucursal o cambiar el horario, esto se actualiza solo
 
 const EMPRESA_ID = `${SITE_URL}/#empresa`;
-const TELEFONO = `+${WHATSAPP_CENTRAL}`;
 const IMAGEN = `${SITE_URL}/opengraph-image.png`;
 
 export const negocioJsonLd = {
@@ -20,15 +19,7 @@ export const negocioJsonLd = {
       logo: `${SITE_URL}/logoscn.png`,
       image: IMAGEN,
       description: `Carnicería con ${branches.length} sucursales en San Francisco, Frontera y Devoto.`,
-      telephone: TELEFONO,
       sameAs: [INSTAGRAM_URL],
-      // Un solo número para toda la red: la central de encargos por WhatsApp
-      contactPoint: {
-        "@type": "ContactPoint",
-        telephone: TELEFONO,
-        contactType: "customer service",
-        availableLanguage: "es",
-      },
     },
     {
       "@type": "WebSite",
@@ -46,7 +37,8 @@ export const negocioJsonLd = {
       description: `Carnicería en ${b.city}. Cortes a medida y encargos por WhatsApp.`,
       url: `${SITE_URL}/#sucursales`,
       image: IMAGEN,
-      telephone: TELEFONO,
+      // Cada sucursal con su propio WhatsApp
+      telephone: `+${b.whatsapp}`,
       address: {
         "@type": "PostalAddress",
         streetAddress: b.address,

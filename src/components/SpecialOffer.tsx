@@ -5,7 +5,7 @@ import { MapPin, MessageCircle } from "lucide-react";
 import Countdown from "@/components/Countdown";
 import { closing, NARROW, pesos, STAR } from "@/components/promoFormat";
 import { useActiveOffer } from "@/components/useActiveOffer";
-import { whatsappLink } from "@/data/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import type { Offer } from "@/data/offer";
 
 // La cartulina fluo escrita a mano que se pega en la vidriera
@@ -99,15 +99,13 @@ export default function SpecialOffer() {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a
-              href={whatsappLink(message)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WhatsAppButton
+              message={message}
               className="flex items-center justify-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-carmesi hover:bg-fluo focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <MessageCircle size={20} aria-hidden />
               Reservar por WhatsApp
-            </a>
+            </WhatsAppButton>
             <a
               href="#sucursales"
               className="flex items-center justify-center gap-2 rounded-full border border-white/70 px-6 py-3.5 font-semibold hover:border-white hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"

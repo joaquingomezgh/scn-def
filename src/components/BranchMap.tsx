@@ -3,8 +3,9 @@
 import "leaflet/dist/leaflet.css";
 import { divIcon, latLngBounds } from "leaflet";
 import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
-import { MapPin } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 import { branches, type Branch } from "@/data/branches";
+import { whatsappLink } from "@/data/contact";
 
 // Pin propio en SVG: los íconos por defecto de Leaflet son azules y se rompen con el bundler
 const pin = divIcon({
@@ -38,15 +39,26 @@ export default function BranchMap({ items }: { items: Branch[] }) {
                 <div className="text-base font-semibold text-tinta">{b.name}</div>
                 <div className="text-sm text-gris">{b.city}</div>
                 <div className="mt-2 text-sm text-tinta">{b.address}</div>
-                <a
-                  href={b.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-carmesi px-4 py-2 text-sm font-medium text-white! hover:bg-carmesi-oscuro"
-                >
-                  <MapPin size={16} aria-hidden />
-                  Cómo llegar
-                </a>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <a
+                    href={whatsappLink(b.whatsapp, "¡Hola Supercarnes Néstor! Quiero hacer un encargo: ")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-perejil px-4 py-2 text-sm font-medium text-white! hover:brightness-90"
+                  >
+                    <MessageCircle size={16} aria-hidden />
+                    WhatsApp
+                  </a>
+                  <a
+                    href={b.mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-carmesi px-4 py-2 text-sm font-medium text-white! hover:bg-carmesi-oscuro"
+                  >
+                    <MapPin size={16} aria-hidden />
+                    Cómo llegar
+                  </a>
+                </div>
               </div>
             </Popup>
           </Marker>

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { MessageCircle, Minus, Plus } from "lucide-react";
 import { calcAsado, formatKg, PLANS, type AsadoInput, type Line, type PlanId } from "@/data/asado";
-import { whatsappLink } from "@/data/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const diners = [
   { key: "men", label: "Hombres", one: "un hombre", hint: "500 g c/u" },
@@ -177,7 +177,7 @@ export default function Asadometro() {
   const r = calcAsado(input, manual ? "clasico" : pick);
   const total = Math.round(r.total * 10) / 10;
 
-  // Pedido corto para la central de encargos, que después indica en qué sucursal retirarlo.
+  // Pedido corto que le llega a la sucursal que elige el cliente, donde después lo retira.
   // A mi gusto: el cliente avisa y manda los cortes en un mensaje aparte
   const forWhom = `${r.people} ${r.people === 1 ? "persona" : "personas"}`;
   const message = manual
@@ -308,19 +308,17 @@ export default function Asadometro() {
                   )}
                 </p>
                 {manual && <ManualSteps message={message} />}
-                <a
-                  href={whatsappLink(message)}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <WhatsAppButton
+                  message={message}
                   className="mt-6 flex items-center justify-center gap-2 rounded-full bg-perejil px-5 py-4 text-base font-semibold text-white hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-perejil sm:text-lg"
                 >
                   <MessageCircle size={22} aria-hidden />
                   Encargar por WhatsApp
-                </a>
+                </WhatsAppButton>
                 <p className="mt-3 text-center text-sm text-gris">
                   {manual
-                    ? "La central te confirma y te dice en qué sucursal retirarlo."
-                    : "El pedido llega a nuestra central de encargos, que te confirma y te dice en qué sucursal retirarlo."}
+                    ? "Elegís tu sucursal y te confirma el pedido."
+                    : "Elegís la sucursal donde lo retirás y el pedido le llega directo."}
                 </p>
               </>
             )}

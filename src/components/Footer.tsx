@@ -1,5 +1,6 @@
 import Logo from "@/components/Logo";
-import { INSTAGRAM_URL, INSTAGRAM_USUARIO, WHATSAPP_VISIBLE, whatsappLink } from "@/data/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
+import { INSTAGRAM_URL, INSTAGRAM_USUARIO } from "@/data/contact";
 
 export default function Footer() {
   return (
@@ -13,17 +14,15 @@ export default function Footer() {
             Carnicería en San Francisco, Frontera y Devoto.
           </p>
         </div>
-        {/* El teléfono escrito en texto: Google lo cruza con las fichas de Google Maps */}
+        {/* Cada sucursal tiene su WhatsApp: el enlace abre la lista para elegir la tuya */}
         <p className="sm:text-right">
           WhatsApp de encargos:{" "}
-          <a
-            href={whatsappLink("¡Hola Supercarnes Néstor! ")}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-tinta hover:text-carmesi"
+          <WhatsAppButton
+            message="¡Hola Supercarnes Néstor! "
+            className="font-medium text-tinta underline-offset-2 hover:text-carmesi hover:underline"
           >
-            {WHATSAPP_VISIBLE}
-          </a>
+            elegí tu sucursal
+          </WhatsAppButton>
           <br />
           Instagram:{" "}
           <a

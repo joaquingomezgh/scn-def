@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { MapPin, MessageCircle } from "lucide-react";
 import { NARROW, pesos } from "@/components/promoFormat";
-import { whatsappLink } from "@/data/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 import { weeklyOffers as weekly, type WeeklyItem } from "@/data/weeklyOffers";
 
 // Las cartulinas, en tonos de carne: cada una lleva el color de texto que se lee bien sobre ese fondo.
@@ -94,15 +94,13 @@ export default function WeeklyOffers() {
       </ul>
 
       <div className="mt-10 flex flex-col gap-3 sm:mt-14 sm:flex-row">
-        <a
-          href={whatsappLink("¡Hola Supercarnes Néstor! Quiero reservar de las ofertas de la semana: ")}
-          target="_blank"
-          rel="noopener noreferrer"
+        <WhatsAppButton
+          message="¡Hola Supercarnes Néstor! Quiero reservar de las ofertas de la semana: "
           className="flex items-center justify-center gap-2 rounded-full bg-carmesi px-6 py-3.5 font-semibold text-white hover:bg-carmesi-oscuro focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carmesi"
         >
           <MessageCircle size={20} aria-hidden />
           Reservar por WhatsApp
-        </a>
+        </WhatsAppButton>
         <a
           href="#sucursales"
           className="flex items-center justify-center gap-2 rounded-full border border-tinta bg-azulejo px-6 py-3.5 font-semibold hover:border-carmesi hover:text-carmesi focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-carmesi"

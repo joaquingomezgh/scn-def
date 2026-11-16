@@ -1,5 +1,5 @@
 import { Check, MessageCircle } from "lucide-react";
-import { whatsappLink } from "@/data/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 // Cortes agrupados por cómo se cocinan: así piensa el cliente en el mostrador.
 // Es lo que se encuentra en una carnicería de barrio argentina: vaca, cerdo, pollo, achuras y embutidos
@@ -119,26 +119,24 @@ export default function Cuts() {
           </ul>
         </div>
 
-        {/* Lo que no está en la lista se consulta con la central, que sabe qué hay en cada sucursal */}
+        {/* Lo que no está en la lista se consulta por WhatsApp con la sucursal que elija el cliente */}
         <div className="mt-6 flex flex-col gap-5 border-2 border-perejil bg-azulejo p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
             <h3 className="font-display text-xl leading-tight font-extrabold">
               ¿Buscás algo que no está en la lista?
             </h3>
             <p className="mt-2 max-w-[52ch] leading-relaxed text-gris">
-              Escribinos por WhatsApp y te decimos si lo tenemos y en qué sucursal. También
+              Escribile por WhatsApp a tu sucursal y te dice si lo tiene. También
               cortamos a pedido: el espesor, el peso y la forma que necesites.
             </p>
           </div>
-          <a
-            href={whatsappLink(askMessage)}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WhatsAppButton
+            message={askMessage}
             className="flex shrink-0 items-center justify-center gap-2 rounded-full bg-perejil px-6 py-3.5 font-semibold text-white hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-perejil"
           >
             <MessageCircle size={20} aria-hidden />
             Consultar por WhatsApp
-          </a>
+          </WhatsAppButton>
         </div>
       </div>
     </section>

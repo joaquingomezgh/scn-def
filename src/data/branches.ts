@@ -23,6 +23,8 @@ export type Branch = {
   address: string;
   city: Ciudad;
   hours: Horario[];
+  // WhatsApp propio de la sucursal, en formato wa.me: 549 + característica + número, sin 0 ni 15
+  whatsapp: string;
   lat: number;
   lng: number;
   mapsUrl: string;
@@ -59,19 +61,19 @@ export const horarioFrase = (hs: Horario[]) => hs.map(horarioTexto).join("; ").t
 // Coordenadas tomadas de OpenStreetMap: la esquina exacta o la altura de la calle.
 const raw: Omit<Branch, "mapsUrl">[] = [
   // San Francisco (Córdoba)
-  { id: "1-de-mayo", name: "1° de Mayo", address: "1° de Mayo y Bv. Sáenz Peña", city: "San Francisco", hours: HORARIO, lat: -31.4372, lng: -62.07644 },
-  { id: "saenz-pena", name: "Sáenz Peña", address: "Bv. Sáenz Peña 2157", city: "San Francisco", hours: HORARIO, lat: -31.43485, lng: -62.09122 },
-  { id: "garibaldi", name: "Garibaldi", address: "Av. Garibaldi y La Madrid", city: "San Francisco", hours: HORARIO, lat: -31.42142, lng: -62.07628 },
-  { id: "libertador", name: "Libertador Norte", address: "Av. Libertador Norte 1200", city: "San Francisco", hours: HORARIO, lat: -31.41873, lng: -62.08247 },
-  { id: "liniers", name: "Liniers", address: "Liniers y Av. 9 de Septiembre", city: "San Francisco", hours: HORARIO, lat: -31.4414, lng: -62.0764 },
-  { id: "caseros", name: "Caseros", address: "Caseros y 9 de Julio", city: "San Francisco", hours: HORARIO, lat: -31.42932, lng: -62.09723 },
-  { id: "rivadavia", name: "Rivadavia", address: "Antártida Argentina y Rivadavia", city: "San Francisco", hours: HORARIO, lat: -31.44409, lng: -62.08948 },
+  { id: "1-de-mayo", name: "1° de Mayo", address: "1° de Mayo y Bv. Sáenz Peña", city: "San Francisco", hours: HORARIO, whatsapp: "5493564474993", lat: -31.4372, lng: -62.07644 },
+  { id: "saenz-pena", name: "Sáenz Peña", address: "Bv. Sáenz Peña 2157", city: "San Francisco", hours: HORARIO, whatsapp: "5493454045281", lat: -31.43485, lng: -62.09122 },
+  { id: "garibaldi", name: "Garibaldi", address: "Av. Garibaldi y La Madrid", city: "San Francisco", hours: HORARIO, whatsapp: "5493564602092", lat: -31.42142, lng: -62.07628 },
+  { id: "libertador", name: "Libertador Norte", address: "Av. Libertador Norte 1200", city: "San Francisco", hours: HORARIO, whatsapp: "5493564523941", lat: -31.41873, lng: -62.08247 },
+  { id: "liniers", name: "Liniers", address: "Liniers y Av. 9 de Septiembre", city: "San Francisco", hours: HORARIO, whatsapp: "5493564369127", lat: -31.4414, lng: -62.0764 },
+  { id: "caseros", name: "Caseros", address: "Caseros y 9 de Julio", city: "San Francisco", hours: HORARIO, whatsapp: "5493534442201", lat: -31.42932, lng: -62.09723 },
+  { id: "rivadavia", name: "Rivadavia", address: "Antártida Argentina y Rivadavia", city: "San Francisco", hours: HORARIO, whatsapp: "5493564648154", lat: -31.44409, lng: -62.08948 },
   // Frontera (Santa Fe): calles numeradas
-  { id: "calle-70", name: "Calle 70", address: "Calle 1 y Calle 70", city: "Frontera", hours: HORARIO, lat: -31.42962, lng: -62.06561 },
-  { id: "calle-110", name: "Calle 110", address: "Calle 1 y Calle 110", city: "Frontera", hours: HORARIO, lat: -31.44566, lng: -62.07001 },
-  { id: "calle-100", name: "Calle 100", address: "Calle 100 n.º 395", city: "Frontera", hours: HORARIO, lat: -31.4413, lng: -62.0647 },
+  { id: "calle-70", name: "Calle 70", address: "Calle 1 y Calle 70", city: "Frontera", hours: HORARIO, whatsapp: "5493564363085", lat: -31.42962, lng: -62.06561 },
+  { id: "calle-110", name: "Calle 110", address: "Calle 1 y Calle 110", city: "Frontera", hours: HORARIO, whatsapp: "5493564419611", lat: -31.44566, lng: -62.07001 },
+  { id: "calle-100", name: "Calle 100", address: "Calle 100 n.º 395", city: "Frontera", hours: HORARIO, whatsapp: "5493564580277", lat: -31.4413, lng: -62.0647 },
   // Devoto (Córdoba)
-  { id: "devoto", name: "Devoto", address: "Bv. San Martín 244", city: "Devoto", hours: HORARIO, lat: -31.40403, lng: -62.30616 },
+  { id: "devoto", name: "Devoto", address: "Bv. San Martín 244", city: "Devoto", hours: HORARIO, whatsapp: "5493564696037", lat: -31.40403, lng: -62.30616 },
 ];
 
 export const branches: Branch[] = raw.map((b) => ({ ...b, mapsUrl: directions(b.lat, b.lng) }));

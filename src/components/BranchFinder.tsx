@@ -5,12 +5,16 @@ import dynamic from "next/dynamic";
 import { Clock, MapPin, MessageCircle, Search } from "lucide-react";
 import { branches, HORARIO, horarioFrase, horarioTexto } from "@/data/branches";
 import { whatsappLink } from "@/data/contact";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 // Leaflet necesita `window`, así que el mapa solo se carga en el navegador
 const BranchMap = dynamic(() => import("./BranchMap"), {
   ssr: false,
   loading: () => <div className="h-[440px] border border-linea bg-azulejo sm:h-[560px]" />,
 });
+
+// Mensaje que arranca escrito al tocar el WhatsApp de una sucursal
+const ENCARGO = "¡Hola Supercarnes Néstor! Quiero hacer un encargo: ";
 
 const views = [
   { id: "lista", label: "Lista", emoji: "📋" },
@@ -38,24 +42,22 @@ export default function BranchFinder() {
           {horarioFrase(HORARIO)}.
         </p>
 
-        {/* Todas las sucursales comparten el WhatsApp de la central, que reparte los encargos */}
+        {/* Cada sucursal tiene su WhatsApp: el botón abre la lista para elegir a cuál escribirle */}
         <div className="mt-6 flex flex-col gap-4 border border-linea bg-azulejo p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
           <div>
-            <p className="font-semibold">Un solo WhatsApp para todas las sucursales</p>
+            <p className="font-semibold">Cada sucursal tiene su WhatsApp</p>
             <p className="mt-1 max-w-[52ch] text-gris">
-              Escribile a nuestra central para encargos y consultas. Te confirma el pedido y te
-              dice en qué sucursal retirarlo.
+              Para encargos y consultas, escribile directo a la sucursal donde vas a retirar o a
+              la que te quede más cerca.
             </p>
           </div>
-          <a
-            href={whatsappLink("¡Hola Supercarnes Néstor! Quiero hacer un encargo: ")}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WhatsAppButton
+            message={ENCARGO}
             className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-perejil px-6 py-3.5 font-semibold text-white hover:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-perejil"
           >
             <MessageCircle size={20} aria-hidden />
             Escribinos por WhatsApp
-          </a>
+          </WhatsAppButton>
         </div>
 
         <label htmlFor="buscar" className="mt-8 block font-medium">
@@ -135,7 +137,16 @@ export default function BranchFinder() {
                     </span>
                   </p>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={whatsappLink(b.whatsapp, ENCARGO)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 rounded-full bg-perejil px-4 py-2 text-sm font-medium text-white hover:brightness-90"
+                  >
+                    <MessageCircle size={16} aria-hidden />
+                    WhatsApp
+                  </a>
                   <a
                     href={b.mapsUrl}
                     target="_blank"

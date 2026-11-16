@@ -20,12 +20,12 @@ export const faqs: Faq[] = [
   {
     question: "¿Cómo hago un encargo?",
     answer:
-      "Escribile a la central por WhatsApp con lo que necesitás. Te confirma el pedido y te dice en qué sucursal retirarlo. Es un solo número para toda la red.",
+      "Escribile por WhatsApp a la sucursal donde vas a retirar, con lo que necesitás. Cada sucursal tiene su número: en la web elegís la tuya o la más cercana y te confirma el pedido.",
   },
   {
     question: "¿Hacen envíos a domicilio?",
     answer:
-      "Sí, para encargos grandes hacemos envíos. Escribile a la central por WhatsApp con tu pedido y la dirección, y te confirma el envío.",
+      "Sí, para encargos grandes hacemos envíos. Escribile por WhatsApp a la sucursal más cercana con tu pedido y la dirección, y te confirma el envío.",
   },
   {
     question: "¿Qué medios de pago aceptan? ¿Se puede pagar con tarjeta o transferencia?",

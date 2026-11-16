@@ -23,8 +23,11 @@ Este sitio web es una **landing page y hub digital para Supercarnes Néstor**, u
 - `npm run deploy` - Compilar y publicar el sitio en Cloudflare.
 
 ## 5. Estructura de Datos
-- Las sucursales se gestionan de forma centralizada en `src/data/branches.ts` (contiene nombre, dirección, ciudad, horario y coordenadas/link a Google Maps).
-- Los encargos y reservas van a **un solo WhatsApp, el de la central** (`src/data/contact.ts`), que después le indica al cliente en qué sucursal retirar. Las sucursales no tienen número propio en la web: todo contacto va a ese WhatsApp.
+- Las sucursales se gestionan de forma centralizada en `src/data/branches.ts` (contiene nombre, dirección, ciudad, horario, WhatsApp y coordenadas/link a Google Maps).
+- **Cada sucursal tiene su propio WhatsApp** (campo `whatsapp` en `branches.ts`, formato wa.me: `549` + característica + número). Ya no hay un número central.
+  - Los botones generales de encargo o reserva usan `src/components/WhatsAppButton.tsx`: abre una lista donde el cliente elige su sucursal (o la más cercana con su ubicación) y el mensaje le llega a esa sucursal.
+  - En la lista y el mapa de sucursales, cada una tiene su botón de WhatsApp directo.
+  - Para sumar un botón de WhatsApp nuevo, usar `WhatsAppButton` con el mensaje; no linkear a un número fijo.
 - **Fotos de los productos en oferta:** hay una biblioteca de cortes reutilizable.
   - `marketing/cortes-originales/`: las fotos originales que junta el usuario, con nombres orientativos (`vacio.png`, `pata-muslo.png`). No se publican.
   - `public/ofertas/<mismo-nombre>.webp`: la versión recortada sin fondo, mejorada y lista para la web. Cada oferta la usa con `image: "/ofertas/vacio.webp"`.
