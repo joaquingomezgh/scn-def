@@ -17,10 +17,10 @@ export type WeeklyOffers = {
 export const weeklyOffers: WeeklyOffers | null = {
   items: [
     { product: "Pulpa de ternera", price: 39000, unit: "los 2 kilos", image: "/ofertas/pulpa-de-ternera.webp" },
-    { product: "Pollo", price: 3800, unit: "el kilo", image: "/ofertas/pollo.webp" },
+    { product: "Pollo", price: 3950, unit: "el kilo", image: "/ofertas/pollo.webp" },
     { product: "Suprema", price: 16900, unit: "los 2 kilos", image: "/ofertas/supremas-de-pollo.webp" },
-    { product: "Cajón de pollo", price: 73000, unit: "el cajón", image: "/ofertas/cajon-de-pollo.webp" },
-    { product: "Bondiola de cerdo", price: 9300, unit: "el kilo", image: "/ofertas/bondiola-de-cerdo.webp" },
+    { product: "Cajón de pollo", price: 74000, unit: "el cajón", image: "/ofertas/cajon-de-pollo.webp" },
+    { product: "Bondiola de cerdo", price: 10000, unit: "el kilo", image: "/ofertas/bondiola-de-cerdo.webp" },
     { product: "Milanesas", price: 27000, unit: "los 2 kilos", image: "/ofertas/milanesas-de-carne.webp" },
     { product: "Marucha o paleta", price: 27000, unit: "los 2 kilos", image: "/ofertas/marucha.webp" },
     { product: "Costeleta", price: 27900, unit: "los 2 kilos", image: "/ofertas/costeleta.webp" },
