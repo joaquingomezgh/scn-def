@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Propuesta Instagram Supercarnes Néstor</title>
+<link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+<div id="v">
+  <!-- Fondo fijo: pared de azulejos y toldo, como el hero de la web -->
+  <div class="capa muro"></div>
+  <div class="capa" id="noche"></div>
+  <div id="bokeh" class="capa"></div>
+  <div class="toldo" id="toldo"></div>
+  <svg id="guirnalda" width="1080" height="300" viewBox="0 0 1080 300">
+    <path d="M -20 120 Q 270 240 540 130 Q 810 30 1100 150" fill="none" stroke="#3a2a22" stroke-width="4" />
+  </svg>
+  <div id="focos"></div>
+
+  <!-- 1. Diciembre -->
+  <section class="escena" id="e1">
+    <div class="panel" id="e1-cartel" style="left:80px; right:80px; top:600px; padding:70px 64px">
+      <span class="etiqueta">Fiestas 2026</span>
+      <h1 class="titulo" style="font-size:118px; margin-top:34px">Diciembre</h1>
+      <p class="cuerpo" style="font-size:52px; margin-top:28px">es el mes que más carne se vende en todo el año.</p>
+    </div>
+    <div id="e1-fotos" class="capa">
+      <!-- Fotos a su tamaño real (o menos) para que no se pixelen -->
+      <div class="polaroid" id="e1-f1" style="left:60px; top:300px; rotate:-4deg"><img src="assets/fotos/vitel-tone.jpg" style="width:516px" /></div>
+      <div class="polaroid" id="e1-f2" style="left:80px; top:820px; rotate:-2deg"><img src="assets/fotos/matambre.jpg" style="width:440px" /></div>
+      <div class="polaroid" id="e1-f3" style="left:650px; top:270px; rotate:4deg"><img src="assets/fotos/lechon.jpg" style="width:335px" /></div>
+      <div class="polaroid" id="e1-f4" style="left:540px; top:1060px; rotate:3deg"><img src="assets/fotos/asado-parrilla.jpg" style="width:460px" /></div>
+      <span class="etiqueta grande" id="e1-l1" style="left:90px; top:680px; rotate:-5deg">Vitel toné</span>
+      <span class="etiqueta grande" id="e1-l2" style="left:110px; top:1430px; rotate:-4deg">Matambre</span>
+      <span class="etiqueta grande" id="e1-l3" style="left:690px; top:850px; rotate:5deg">Lechón</span>
+      <span class="etiqueta grande roja" id="e1-l4" style="left:140px; top:1620px; rotate:-3deg; font-size:44px">El asado de Año Nuevo</span>
+    </div>
+    <div class="panel" id="e1-pregunta" style="left:80px; right:80px; top:560px; padding:70px 64px">
+      <h2 class="titulo" style="font-size:84px">¿Dónde decide hoy la gente qué comprar?</h2>
+      <div id="e1-ig" style="margin-top:56px; display:flex; align-items:center; gap:34px">
+        <div class="ig"><div></div></div>
+        <p class="titulo" style="font-size:66px; color:var(--carmesi)"><span class="cuerpo" style="font-size:46px; display:block; color:var(--gris); font-weight:500">Cada vez más,</span>en Instagram.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Hoy -->
+  <section class="escena" id="e2">
+    <div class="centro" style="top:190px"><span class="chip">Así se ve hoy</span></div>
+    <div class="cel" id="e2-cel" style="left:70px; top:330px; width:560px"><div class="pantalla"><img src="assets/antes/perfil.webp" style="width:100%" /></div></div>
+    <div class="polaroid chico" id="e2-o1" style="left:600px; top:330px; rotate:4deg"><div class="recorte" style="width:380px; height:474px"><img src="assets/antes/oferta-claveles.jpg" style="width:380px; margin-top:-162px" /></div></div>
+    <div class="polaroid chico" id="e2-o2" style="left:640px; top:760px; rotate:-3deg"><div class="recorte" style="width:360px; height:449px"><img src="assets/antes/oferta-lapacho.webp" style="width:360px; margin-top:-154px" /></div></div>
+    <div class="polaroid chico" id="e2-o3" style="left:610px; top:1170px; rotate:3deg"><img src="assets/antes/oferta-lluvia.webp" style="width:360px" /></div>
+    <div class="centro" style="top:1610px"><span class="chip verde" id="e2-ok">✓ Un buen punto de partida</span></div>
+    <div class="centro" style="top:1610px"><span class="chip gris" id="e2-solo">Pero solo precios no tientan</span></div>
+    <div class="panel" id="e2-seg" style="left:80px; right:80px; top:1420px; padding:48px 56px">
+      <p class="titulo" style="font-size:104px">4.346 <span style="font-size:52px">seguidores</span></p>
+      <p class="titulo" style="font-size:52px; color:var(--carmesi); margin-top:18px">esperando un motivo para comprar.</p>
+    </div>
+  </section>
+
+  <!-- 3. Con contenido -->
+  <section class="escena" id="e3">
+    <div class="centro" style="top:190px"><span class="chip" id="e3-chip">Así podría verse</span></div>
+    <div class="cel" id="e3-cel" style="left:220px; top:310px; width:640px">
+      <div class="pantalla">
+        <div id="e3-perfil" class="capa" style="background:#fff">
+          <div class="perfil">
+            <p class="usuario">supercarnes.nestor</p>
+            <div class="perfil-fila">
+              <div class="avatar"><img src="assets/logo-scn.svg" /></div>
+              <div>
+                <p class="titulo" style="font-size:31px">Supercarnes Néstor</p>
+                <p class="cuerpo" style="font-size:21px; margin-top:6px">Carnes de primera calidad · 11 sucursales<br />Encargá por WhatsApp 👇</p>
+                <p class="cuerpo" style="font-size:21px; color:#1d4ed8">supercarnesnestor.com</p>
+              </div>
+            </div>
+            <div class="destacadas">
+              <div><i style="background:var(--carmesi)"></i>Fiestas</div>
+              <div><i style="background:var(--fluo)"></i>Ofertas</div>
+              <div><i style="background:var(--tinta)"></i>Sucursales</div>
+              <div><i style="background:var(--rosada)"></i>Recetas</div>
+            </div>
+          </div>
+          <div class="grilla" id="e3-grilla">
+            <div class="tile carmesi"><span class="mini">Fiestas 2026</span><b>Encargá tu carne <em>con tiempo</em></b></div>
+            <div class="tile foto"><img src="assets/fotos/banderita.jpg" style="height:100%; margin-left:-50px" /><span class="mini">Domingo</span><b>Asado de banderita</b></div>
+            <div class="tile fluo"><span class="mini roja">Oferta</span><b class="oscuro">Pata muslo</b><img class="calco" src="assets/cortes/pata-muslo.webp" style="width:90%; left:5%; bottom:8%" /></div>
+            <div class="tile rosada"><b class="oscuro">Vacío</b><img class="calco" src="assets/cortes/vacio.webp" style="width:88%; left:6%; bottom:4%" /></div>
+            <div class="tile foto"><img src="assets/fotos/asado-parrilla.jpg" style="height:100%; margin-left:-80px" /><span class="mini">Año Nuevo</span><b>El asado se encarga</b></div>
+            <div class="tile marmol"><img src="assets/logo-scn.svg" style="width:52%; left:24%; top:14%" /><b class="oscuro" style="top:auto; bottom:12%; text-align:center; left:0; right:0">11 sucursales</b></div>
+            <div class="tile foto"><img src="assets/fotos/corte-crudo.jpg" style="height:100%" /><span class="mini">Navidad</span><b>Cortes para la mesa</b></div>
+            <div class="tile salmon"><b class="oscuro">Costillas</b><img class="calco" src="assets/cortes/costilla.webp" style="width:86%; left:7%; bottom:6%" /></div>
+            <div class="tile marmol"><b class="oscuro">Milanesas</b><img class="calco" src="assets/cortes/milanesas-de-carne.webp" style="width:86%; left:7%; bottom:6%" /></div>
+          </div>
+        </div>
+        <div id="e3-reel" class="capa reel">
+          <div class="recorte" style="width:604px; height:760px"><img id="e3-reel-img" src="assets/fotos/banderita.jpg" style="height:760px; margin-left:-268px" /></div>
+          <div class="reel-texto">
+            <span class="mini" style="position:static; font-size:26px">Año Nuevo</span>
+            <p class="titulo" style="font-size:64px; color:#fff; margin-top:14px">El asado se encarga <em style="color:var(--fluo); font-style:normal">hoy</em></p>
+          </div>
+          <div class="reel-ui"><span>♥</span><span>💬</span><span>➤</span></div>
+        </div>
+        <div id="e3-historia" class="capa historia">
+          <div class="barras"><i class="llena"></i><i></i><i></i></div>
+          <div class="toldo chico"></div>
+          <p class="titulo" style="font-size:54px; margin:60px 44px 0">¿Ya encargaste la carne para <span style="color:var(--carmesi)">Navidad?</span></p>
+          <img class="calco" id="e3-vacio" src="assets/cortes/vacio.webp" style="width:470px; left:67px; top:470px; rotate:-6deg" />
+          <div class="encuesta"><span>Sí, ya está</span><span class="roja">Todavía no</span></div>
+          <div class="boton-wa" id="e3-wa">Pedí por WhatsApp →</div>
+        </div>
+      </div>
+    </div>
+    <div id="e3-semana" class="capa">
+      <div class="panel" style="left:80px; right:80px; top:330px; padding:56px 60px">
+        <p class="titulo" style="font-size:150px; color:var(--carmesi)">3</p>
+        <p class="titulo" style="font-size:72px; margin-top:8px">publicaciones por semana</p>
+      </div>
+      <div class="cartulina rosada" id="e3-d1" style="left:100px; top:860px; width:880px; rotate:-1.5deg"><b>Lunes</b><span>Reel</span></div>
+      <div class="cartulina salmon" id="e3-d2" style="left:100px; top:1070px; width:880px; rotate:1deg"><b>Miércoles</b><span>Carrusel</span></div>
+      <div class="cartulina bordo" id="e3-d3" style="left:100px; top:1280px; width:880px; rotate:-1deg"><b>Viernes</b><span>Historias</span></div>
+      <span class="etiqueta grande" id="e3-ofertas" style="left:160px; top:1540px; rotate:-3deg">+ las ofertas de siempre</span>
+    </div>
+  </section>
+
+  <!-- 4. De Instagram al pedido -->
+  <section class="escena" id="e4">
+    <div class="panel" id="e4-titulo" style="left:80px; right:80px; top:640px; padding:70px 64px">
+      <h2 class="titulo" style="font-size:96px">¿Y cómo se convierte en <span style="color:var(--carmesi)">compras?</span></h2>
+    </div>
+    <div id="e4-camino" class="capa">
+      <div class="riel" style="top:190px">
+        <div class="riel-linea"></div><div class="riel-avance" id="e4-avance"></div>
+        <div class="paso" id="e4-p1"><i>1</i><span>Instagram</span></div>
+        <div class="paso" id="e4-p2"><i>2</i><span>Web</span></div>
+        <div class="paso" id="e4-p3"><i>3</i><span>WhatsApp</span></div>
+        <div class="paso" id="e4-p4"><i>4</i><span>Pedido</span></div>
+      </div>
+      <div class="cel" id="e4-cel" style="left:260px; top:400px; width:560px">
+        <div class="pantalla">
+          <div id="e4-reel" class="capa reel">
+            <img src="assets/fotos/corte-crudo.jpg" style="width:524px; display:block" />
+            <div class="reel-texto" style="top:560px">
+              <p class="titulo" style="font-size:54px; color:#fff">Matambre <span style="color:var(--fluo)">para las fiestas</span></p>
+            </div>
+            <div class="sticker" id="e4-link">🔗 Encargalo acá</div>
+            <div class="toque" id="e4-t1" style="left:202px; top:870px"></div>
+          </div>
+          <div id="e4-web" class="capa" style="background:#fff">
+            <p class="cuerpo" style="font-size:20px; text-align:center; padding:56px 0 12px; background:var(--marmol)">supercarnesnestor.com</p>
+            <div class="toldo chico" style="position:relative"></div>
+            <div class="muro capa" style="top:140px; opacity:.6"></div>
+            <div style="position:relative; display:flex; flex-direction:column; align-items:center; padding:46px 30px">
+              <img src="assets/logo-scn.svg" style="width:230px; filter:drop-shadow(0 10px 14px rgba(43,34,32,.14))" />
+              <div class="panel" style="position:relative; margin-top:40px; padding:36px 30px; text-align:center">
+                <p class="titulo" style="font-size:46px">Encargá tu carne de las <span style="color:var(--carmesi)">fiestas</span></p>
+                <div class="boton" style="margin-top:30px">Elegí tu sucursal</div>
+              </div>
+            </div>
+            <div class="toque" id="e4-t2" style="left:202px; top:830px"></div>
+          </div>
+          <div id="e4-lista" class="capa" style="background:var(--marmol); padding:70px 26px 0">
+            <p class="titulo" style="font-size:38px; padding-left:8px">¿Cuál te queda cerca?</p>
+            <p class="cuerpo" style="font-size:22px; padding:8px 8px 18px">San Francisco</p>
+            <div class="sucursal">1° de Mayo<span>WhatsApp</span></div>
+            <div class="sucursal">Sáenz Peña<span>WhatsApp</span></div>
+            <div class="sucursal" id="e4-gari">Garibaldi<span>WhatsApp</span></div>
+            <div class="sucursal">Libertador Norte<span>WhatsApp</span></div>
+            <div class="sucursal">Liniers<span>WhatsApp</span></div>
+            <div class="sucursal">Caseros<span>WhatsApp</span></div>
+            <div class="sucursal">Rivadavia<span>WhatsApp</span></div>
+          </div>
+          <div id="e4-chat" class="capa" style="background:#ece5dd">
+            <div class="chat-cabeza"><div class="avatar chico"><img src="assets/logo-scn.svg" /></div><div><b>Supercarnes Néstor</b><span>Sucursal Garibaldi</span></div></div>
+            <div class="burbuja"><span id="e4-msj"></span><i id="e4-check">✓✓</i></div>
+          </div>
+        </div>
+      </div>
+      <div class="centro" style="top:1600px"><span class="chip oscuro" id="e4-ejemplo">Ejemplo</span></div>
+      <div class="panel ticket" id="e4-ticket" style="left:150px; right:150px; top:1180px">
+        <p class="cuerpo" style="font-size:28px; color:var(--perejil); font-weight:800; letter-spacing:.06em; text-transform:uppercase">✓ Pedido nuevo · Garibaldi</p>
+        <p class="titulo" style="font-size:46px; margin-top:12px">2 kg de matambre<br />3 kg de vacío</p>
+        <p class="cuerpo" style="font-size:28px; margin-top:8px">Retira el 24 a la mañana</p>
+      </div>
+      <div class="centro fila" style="top:1680px; gap:24px">
+        <span class="chip rojo" id="e4-c1">Sin llamar</span>
+        <span class="chip rojo" id="e4-c2">Sin esperar</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Las fiestas -->
+  <section class="escena" id="e5">
+    <div class="centro" style="top:330px"><span class="chip claro" id="e5-chip">Campaña de fiestas</span></div>
+    <div class="cartulina bordo grande" id="e5-titulo" style="left:90px; top:450px; width:900px; rotate:-1.5deg">
+      <p class="titulo" style="font-size:92px; color:#fff">Encargá tu carne de las fiestas <span style="color:var(--fluo)">con tiempo</span></p>
+    </div>
+    <div class="fecha" id="e5-f1" style="top:800px"><div class="dia rosada"><small>Vie</small><b>4</b><small>Dic</small></div><p>Arranca la campaña</p></div>
+    <div class="fecha" id="e5-f2" style="top:1010px"><div class="dia salmon"><small>Lun</small><b>21</b><small>Dic</small></div><p>Cierran los pedidos de Navidad</p></div>
+    <div class="fecha" id="e5-f3" style="top:1220px"><div class="dia bordo"><small>Mar</small><b>29</b><small>Dic</small></div><p>Cierran los de Año Nuevo</p></div>
+    <p class="cuerpo claro" id="e5-propio" style="position:absolute; left:90px; top:1450px; font-size:44px; font-weight:700">Todo con contenido propio:</p>
+    <div class="fila" style="position:absolute; left:90px; top:1520px; gap:18px">
+      <span class="etiqueta grande" id="e5-m1" style="position:relative; font-size:44px">Reels</span>
+      <span class="etiqueta grande" id="e5-m2" style="position:relative; font-size:44px">Historias</span>
+      <span class="etiqueta grande" id="e5-m3" style="position:relative; font-size:44px">Posteos</span>
+    </div>
+    <div class="panel" id="e5-prepara" style="left:90px; right:90px; top:1660px; padding:34px 44px">
+      <p class="titulo" style="font-size:46px">Cada sucursal sabe con tiempo <span style="color:var(--carmesi)">cuánto preparar.</span></p>
+    </div>
+  </section>
+
+  <!-- 6. Después de las fiestas -->
+  <section class="escena" id="e6">
+    <div class="panel" id="e6-sigue" style="left:80px; right:80px; top:250px; padding:50px 56px">
+      <p class="titulo" style="font-size:62px">Y cuando terminan las fiestas,</p>
+      <p class="titulo" style="font-size:62px; color:var(--carmesi); margin-top:12px" id="e6-sigue2">el trabajo sigue.</p>
+    </div>
+    <span class="etiqueta grande" id="e6-mkt" style="left:110px; top:690px; rotate:-2deg; font-size:50px">Marketing todo el año</span>
+    <div class="meses" id="e6-meses">
+      <div>Ene<i></i></div><div>Feb<i></i></div><div>Mar<i></i></div><div>Abr<i></i></div>
+      <div>May<i></i></div><div>Jun<i></i></div><div>Jul<i></i></div><div>Ago<i></i></div>
+      <div>Sep<i></i></div><div>Oct<i></i></div><div>Nov<i></i></div><div>Dic<i></i></div>
+    </div>
+    <div class="leyenda" id="e6-ley"><span><i style="background:var(--carmesi)"></i>Reels</span><span><i style="background:var(--salmon)"></i>Posteos</span><span><i style="background:var(--fluo)"></i>Historias</span></div>
+    <div class="fila" style="position:absolute; left:80px; right:80px; top:1640px; gap:20px; flex-wrap:wrap">
+      <span class="chip rojo" id="e6-r1">Marca presente</span>
+      <span class="chip rojo" id="e6-r2">Clientes nuevos, mes a mes</span>
+    </div>
+  </section>
+
+  <!-- 7. Lo que se gana y cierre -->
+  <section class="escena" id="e7">
+    <div class="ganancia panel" id="e7-g1" style="top:440px"><i>↑</i><p class="titulo">Más pedidos</p></div>
+    <div class="ganancia panel" id="e7-g2" style="top:740px"><i>+</i><p class="titulo">Clientes nuevos</p></div>
+    <div class="ganancia panel" id="e7-g3" style="top:1040px"><i>★</i><p class="titulo">Una marca que se ve tan bien como su carne</p></div>
+    <div class="cartulina fluo grande" id="e7-ya" style="left:100px; top:640px; width:880px; rotate:-2deg">
+      <p class="cuerpo" style="font-size:46px; color:var(--tinta); font-weight:700">Para salir el</p>
+      <p class="titulo" style="font-size:120px; margin-top:6px">4 de diciembre</p>
+      <p class="titulo" id="e7-ya2" style="font-size:74px; color:#fff; background:var(--carmesi); display:inline-block; padding:12px 26px; margin-top:30px">hay que empezar ya</p>
+    </div>
+    <div id="e7-final" class="capa">
+      <img src="assets/logo-scn.svg" id="e7-logo" class="logo-cartel" style="position:absolute; left:250px; top:290px; width:580px" />
+      <div class="panel" id="e7-hero" style="left:80px; right:80px; top:880px; padding:64px 60px">
+        <p class="titulo" style="font-size:100px">Carnes de primera calidad.</p>
+        <p class="titulo" id="e7-ig" style="font-size:60px; color:var(--carmesi); margin-top:40px">Ahora, también en Instagram.</p>
+        <p class="cuerpo" id="e7-user" style="font-size:44px; margin-top:20px">@supercarnes.nestor</p>
+      </div>
+    </div>
+  </section>
+</div>
+<script src="assets/gsap.min.js"></script>
+<script src="linea.js"></script>
+</body>
+</html>

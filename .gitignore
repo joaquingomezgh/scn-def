@@ -47,5 +47,8 @@ next-env.d.ts
 # perfiles de Chrome usados para renderizar piezas de marketing
 /chrome-prof-*/
 
+# config del MCP de ElevenLabs (contiene la API key)
+/.mcp.json
+
 # archivos de sistema de Windows
 desktop.ini

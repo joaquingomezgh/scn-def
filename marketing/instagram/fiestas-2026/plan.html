@@ -1,0 +1,331 @@
+<title>Fiestas 2026 en Instagram</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Lobster&display=swap">
+<style>
+  /* Layout: una columna angosta, como un cartel de mostrador; el calendario va por semanas con renglones por día */
+  :root {
+    --bg: #ffffff;
+    --panel: #f4f3f0;
+    --fg: #2b2220;
+    --muted: #6e625d;
+    --line: #e3dfd9;
+    --accent: #a3162e;
+    --accent-ink: #ffffff;
+    --green: #2e6b4a;
+    --fluo: #ffec4a;
+    --fluo-ink: #2b2220;
+    --rosa: #f6cfc8;
+    --display: "Archivo", system-ui, sans-serif;
+    --body: "Archivo", system-ui, sans-serif;
+    --fiesta: "Lobster", "Brush Script MT", cursive;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1716; --panel: #262019; --fg: #f3ece8; --muted: #b3a7a1; --line: #3a312d;
+      --accent: #e0475e; --accent-ink: #1c1716; --green: #6fbf93; --fluo: #ffec4a; --fluo-ink: #2b2220; --rosa: #4a2a2a;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1716; --panel: #262019; --fg: #f3ece8; --muted: #b3a7a1; --line: #3a312d;
+    --accent: #e0475e; --accent-ink: #1c1716; --green: #6fbf93; --fluo: #ffec4a; --fluo-ink: #2b2220; --rosa: #4a2a2a;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--body); font-size: 16px; line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 64px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 56px; }
+  h1, h2, h3 { font-family: var(--display); font-variation-settings: "wdth" 125; letter-spacing: -0.01em; text-wrap: balance; margin: 0; line-height: 1.1; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 800; }
+  h2 { font-size: 1.5rem; font-weight: 800; }
+  h3 { font-size: 1.05rem; font-weight: 700; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 60ch; }
+  .eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  section { display: grid; gap: 20px; }
+
+  /* Encabezado con el toldo de la carnicería */
+  header { display: grid; gap: 16px; }
+  .toldo {
+    height: 40px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    background: repeating-linear-gradient(90deg, var(--accent) 0 28px, var(--bg) 28px 56px);
+    -webkit-mask: radial-gradient(circle at 14px 0, #000 14px, transparent 14.5px) bottom / 28px 14px repeat-x, linear-gradient(#000 0 0) top / 100% 27px no-repeat;
+            mask: radial-gradient(circle at 14px 0, #000 14px, transparent 14.5px) bottom / 28px 14px repeat-x, linear-gradient(#000 0 0) top / 100% 27px no-repeat;
+  }
+  .fiesta { font-family: var(--fiesta); color: var(--accent); font-weight: 400; font-variation-settings: normal; letter-spacing: 0; }
+  .meta { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .9rem; color: var(--muted); }
+
+  /* Cantidades */
+  .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .plan { border: 1px solid var(--line); border-radius: 6px; padding: 20px; display: grid; gap: 14px; align-content: start; }
+  .plan.main { background: var(--panel); border-color: var(--accent); }
+  .plan-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+  .price { font-family: var(--display); font-variation-settings: "wdth" 110; font-weight: 800; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .counts { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+  .counts li { display: grid; grid-template-columns: 3.2rem 1fr; gap: 12px; align-items: baseline; }
+  .counts b { font-family: var(--display); font-variation-settings: "wdth" 125; font-size: 1.7rem; font-weight: 800; text-align: right; font-variant-numeric: tabular-nums; }
+  .counts span { min-width: 0; }
+  .counts small { display: block; color: var(--muted); font-size: .85rem; }
+  .total { font-size: .9rem; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 12px; }
+
+  /* Etapas */
+  .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 0; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .stage { padding: 16px; display: grid; gap: 6px; align-content: start; border-right: 1px solid var(--line); }
+  .stage:last-child { border-right: 0; }
+  .stage .when { font-size: .8rem; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .stage p { font-size: .9rem; color: var(--muted); }
+  @media (max-width: 680px) { .stage { border-right: 0; border-bottom: 1px solid var(--line); } .stage:last-child { border-bottom: 0; } }
+
+  /* Calendario */
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: .85rem; color: var(--muted); align-items: center; }
+  .chip { display: inline-block; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; white-space: nowrap; }
+  .reel { background: var(--accent); color: var(--accent-ink); }
+  .post { background: var(--green); color: var(--bg); }
+  .hist { background: var(--fluo); color: var(--fluo-ink); }
+  .ads { background: transparent; color: var(--fg); border: 1px solid var(--fg); padding: 2px 7px; }
+  .week { display: grid; gap: 0; }
+  .week-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; padding-bottom: 10px; border-bottom: 2px solid var(--fg); }
+  .week-head .tag { font-size: .85rem; color: var(--muted); }
+  .day { display: grid; grid-template-columns: 4.6rem 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .date { font-family: var(--display); font-variation-settings: "wdth" 115; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  .date small { display: block; font-weight: 600; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+  .items { display: grid; gap: 10px; min-width: 0; }
+  .item { display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; align-items: baseline; }
+  .item .time { grid-column: 1; font-size: .8rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .item .what { min-width: 0; }
+  .item .what em { font-style: normal; color: var(--muted); }
+  .note { font-size: .9rem; color: var(--muted); padding: 12px 0 0; }
+  .quiet { color: var(--muted); font-style: italic; }
+
+  /* Historias y listas */
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border-radius: 6px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+  .card p { font-size: .9rem; color: var(--muted); }
+  ol.check { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 0; }
+  ol.check li { counter-increment: n; display: grid; grid-template-columns: 2rem 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  ol.check li::before { content: counter(n); font-family: var(--display); font-variation-settings: "wdth" 125; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  ol.check li span { min-width: 0; }
+  ol.check small { display: block; color: var(--muted); font-size: .88rem; }
+  .callout { background: var(--fluo); color: var(--fluo-ink); padding: 18px 20px; border-radius: 4px; display: grid; gap: 6px; transform: rotate(-0.6deg); }
+  .callout strong { font-family: var(--display); font-variation-settings: "wdth" 120; font-size: 1.1rem; }
+  footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="toldo" aria-hidden="true"></div>
+    <p class="eyebrow">Supercarnes Néstor · Instagram</p>
+    <h1>Plan de contenido para las <span class="fiesta">Fiestas</span></h1>
+    <p class="lead">Qué se publica, cuántas veces por semana y qué día, del 1 de diciembre al 1 de enero. Todo apunta a lo mismo: que la gente encargue la carne de Navidad y Año Nuevo por WhatsApp a su sucursal, con tiempo.</p>
+    <div class="meta"><span>Del martes 1/12 al viernes 1/1</span><span>Reels con animación y voz en off</span><span>Encargos desde la web, a cada sucursal</span></div>
+  </header>
+
+  <section>
+    <div>
+      <p class="eyebrow">Cuánto se publica</p>
+      <h2>Por semana</h2>
+    </div>
+    <div class="plans">
+      <div class="plan main">
+        <div class="plan-head"><h3>Diciembre: campaña de fiestas</h3><span class="price">$350.000</span></div>
+        <ul class="counts">
+          <li><b>2</b><span>Reels<small>Animados, con voz en off y subtítulos</small></span></li>
+          <li><b>3</b><span>Posteos<small>Carruseles, incluidas las ofertas de la semana</small></span></li>
+          <li><b>2</b><span>Historias por día<small>De lunes a sábado</small></span></li>
+        </ul>
+        <p class="total">En el mes: 10 reels, 14 posteos y alrededor de 50 historias. Más la sección de Fiestas de la web, que ya está publicada.</p>
+      </div>
+      <div class="plan">
+        <div class="plan-head"><h3>Desde enero: mes normal</h3><span class="price">$250.000</span></div>
+        <ul class="counts">
+          <li><b>1</b><span>Reel<small>El corte de la semana o el asado del finde</small></span></li>
+          <li><b>3</b><span>Posteos<small>Ofertas, un carrusel útil y uno de la marca</small></span></li>
+          <li><b>1</b><span>Historia por día<small>De lunes a sábado</small></span></li>
+        </ul>
+        <p class="total">En el mes: unos 4 reels, 12 posteos y 25 historias.</p>
+      </div>
+    </div>
+    <p class="lead">Los reels son lo que más gente nueva trae, porque Instagram los muestra a quienes todavía no siguen la cuenta. Las historias son lo que más vende a los que ya la siguen. Los posteos quedan en el perfil y se guardan. La publicidad paga es aparte y opcional: el presupuesto lo define Néstor.</p>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">El recorrido</p>
+      <h2>Cuatro etapas</h2>
+    </div>
+    <div class="stages">
+      <div class="stage"><span class="when">1 al 6 de dic.</span><h3>Se vienen las fiestas</h3><p>Instalar la idea de encargar con tiempo y mostrar los productos.</p></div>
+      <div class="stage"><span class="when">7 al 20 de dic.</span><h3>Abrimos los encargos</h3><p>Explicar cómo encargar y mostrar cada producto. La etapa más larga.</p></div>
+      <div class="stage"><span class="when">21 al 24 de dic.</span><h3>Últimos días</h3><p>Cuenta regresiva, fecha límite y horario del 24.</p></div>
+      <div class="stage"><span class="when">26 al 31 de dic.</span><h3>Año Nuevo</h3><p>Lo mismo, más corto: el asado de Año Nuevo y el horario del 31.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Día por día</p>
+      <h2>Calendario</h2>
+    </div>
+    <div class="legend"><span class="chip reel">Reel</span><span class="chip post">Posteo</span><span class="chip hist">Historias</span><span class="chip ads">Publicidad</span><span>Los horarios son de publicación. Se ajustan después de ver las estadísticas.</span></div>
+
+    <div class="week">
+      <div class="week-head"><h3>Semana 1 · 1 al 6 de diciembre</h3><span class="tag">Se vienen las fiestas</span></div>
+      <div class="day"><div class="date">1<small>Mar</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">“Este año, las fiestas se encargan con tiempo”: los 5 productos y cómo encargar.</span><span class="time">12:30</span></div>
+        <div class="item"><span class="chip hist">Historias</span><span class="what">Anuncio, link a la sección de Fiestas de la web y encuesta: “¿Navidad en casa o afuera?”</span></div>
+      </div></div>
+      <div class="day"><div class="date">3<small>Jue</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">Ofertas de la semana.</span><span class="time">12:30</span></div>
+        <div class="item"><span class="chip reel">Reel</span><span class="what">“Tu mesa de Navidad empieza acá”: la mesa navideña y los 5 productos.</span><span class="time">19:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">4<small>Vie</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">El asado del finde, armado con las ofertas.</span><span class="time">19:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">5<small>Sáb</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">“Qué corte para cada plato”: peceto para el vitel toné, matambre para el arrollado, pollo arrollado para la mesa fría, lengua para la picada y pulpetines para el horno.</span><span class="time">11:00</span></div>
+      </div></div>
+    </div>
+
+    <div class="week">
+      <div class="week-head"><h3>Semana 2 · 7 al 13 de diciembre</h3><span class="tag">Abrimos los encargos</span></div>
+      <div class="day"><div class="date">7<small>Lun</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">“Encargá en 3 pasos”: entrás a la web, elegís tu sucursal y mandás el WhatsApp.</span><span class="time">19:30</span></div>
+        <div class="item"><span class="chip hist">Historias</span><span class="what">Horario del feriado del 8 <em>(a confirmar)</em>.</span></div>
+        <div class="item"><span class="chip ads">Publicidad</span><span class="what">Desde hoy, el reel de los 3 pasos se muestra a la gente que vive cerca de cada sucursal <em>(si hay presupuesto)</em>.</span></div>
+      </div></div>
+      <div class="day"><div class="date">9<small>Mié</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">“¿Cuánto llevo?”: carne por persona para Navidad. Pensado para que lo guarden.</span><span class="time">12:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">10<small>Jue</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">Ofertas de la semana.</span><span class="time">12:30</span></div>
+        <div class="item"><span class="chip reel">Reel</span><span class="what">Peceto para el vitel toné: cómo pedirlo y cómo hacerlo.</span><span class="time">19:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">12<small>Sáb</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">La mesa fría: pollo arrollado y matambre.</span><span class="time">11:00</span></div>
+      </div></div>
+    </div>
+
+    <div class="week">
+      <div class="week-head"><h3>Semana 3 · 14 al 20 de diciembre</h3><span class="tag">Asegurá tu pedido</span></div>
+      <div class="day"><div class="date">14<small>Lun</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">Pulpetines y pollo arrollado: los llevás y van directo al horno.</span><span class="time">19:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">16<small>Mié</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">Matambre arrollado, paso a paso.</span><span class="time">12:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">17<small>Jue</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">Ofertas de la semana.</span><span class="time">12:30</span></div>
+        <div class="item"><span class="chip hist">Historias</span><span class="what">Lengua a la vinagreta para la picada.</span></div>
+      </div></div>
+      <div class="day"><div class="date">18<small>Vie</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">Horarios del 24 y del 31, y la fecha límite para encargar.</span><span class="time">12:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">19<small>Sáb</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">“Faltan 5 días: encargá ahora”.</span><span class="time">19:30</span></div>
+      </div></div>
+    </div>
+
+    <div class="week">
+      <div class="week-head"><h3>Semana 4 · 21 al 25 de diciembre</h3><span class="tag">Últimos días</span></div>
+      <div class="day"><div class="date">21<small>Lun</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">“Última semana para encargar”.</span><span class="time">19:30</span></div>
+        <div class="item"><span class="chip hist">Historias</span><span class="what">Cuenta regresiva todos los días hasta el 24.</span></div>
+      </div></div>
+      <div class="day"><div class="date">22<small>Mar</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">“El 24 abrimos de 8 a 14 de corrido” y el último día para encargar.</span><span class="time">12:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">23<small>Mié</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">“Mañana retirás tu pedido, de 8 a 14”.</span><span class="time">19:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">24<small>Jue</small></div><div class="items">
+        <div class="item"><span class="chip hist">Historias</span><span class="what">“Hoy abrimos de 8 a 14”, desde temprano.</span></div>
+        <div class="item"><span class="chip post">Posteo</span><span class="what">Saludo de Navidad.</span><span class="time">21:00</span></div>
+      </div></div>
+      <div class="day"><div class="date">25<small>Vie</small></div><div class="items"><p class="quiet">Navidad. No se publica.</p></div></div>
+    </div>
+
+    <div class="week">
+      <div class="week-head"><h3>Semana 5 · 26 de diciembre al 1 de enero</h3><span class="tag">Año Nuevo</span></div>
+      <div class="day"><div class="date">26<small>Sáb</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">“Para Año Nuevo, encargá con tiempo”.</span><span class="time">11:00</span></div>
+      </div></div>
+      <div class="day"><div class="date">28<small>Lun</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">El asado de Año Nuevo.</span><span class="time">19:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">29<small>Mar</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">“El 31 abrimos de 8 a 14” y el último día para encargar.</span><span class="time">12:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">30<small>Mié</small></div><div class="items">
+        <div class="item"><span class="chip reel">Reel</span><span class="what">“Mañana cerramos a las 14”.</span><span class="time">19:30</span></div>
+      </div></div>
+      <div class="day"><div class="date">31<small>Jue</small></div><div class="items">
+        <div class="item"><span class="chip hist">Historias</span><span class="what">“Hoy abrimos de 8 a 14”, desde temprano.</span></div>
+      </div></div>
+      <div class="day"><div class="date">1<small>Vie</small></div><div class="items">
+        <div class="item"><span class="chip post">Posteo</span><span class="what">Saludo de Año Nuevo.</span><span class="time">00:05</span></div>
+      </div></div>
+    </div>
+    <p class="note">Las semanas 4 y 5 no tienen un horario fijo para las ofertas: si Néstor las manda, se suman como posteo e historia ese mismo día.</p>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Historias</p>
+      <h2>Las de todos los días</h2>
+    </div>
+    <p class="lead">Se arman con plantillas fijas, así salen rápido y siempre con la misma cara. Cada día se eligen 2 entre estas:</p>
+    <div class="grid2">
+      <div class="card"><h3>Encargá para las fiestas</h3><p>Un producto con su foto y el link a la web.</p></div>
+      <div class="card"><h3>Encuesta</h3><p>“¿Vitel toné o arrollado?”, “¿Asado el 24 o el 25?”.</p></div>
+      <div class="card"><h3>Cuenta regresiva</h3><p>La de Instagram, para que la gente active el recordatorio.</p></div>
+      <div class="card"><h3>¿Sabías que…?</h3><p>Un dato corto de un corte o de cómo cocinarlo.</p></div>
+      <div class="card"><h3>Ofertas</h3><p>Un recordatorio de las ofertas de la semana.</p></div>
+      <div class="card"><h3>Horarios</h3><p>Feriados, el 24 y el 31.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Para arrancar</p>
+      <h2>Lo que hay que definir hoy</h2>
+    </div>
+    <ol class="check">
+      <li><span>Hasta qué día se aceptan encargos<small>Sugerido: el 22 de diciembre para Navidad y el 29 para Año Nuevo.</small></span></li>
+      <li><span>Cuándo se retiran<small>Qué días y en qué horario. Si hay envío a domicilio.</small></span></li>
+      <li><span>Los precios de los productos de fiestas<small>Si se publican o se pasan por WhatsApp. Si se pide seña.</small></span></li>
+      <li><span>Qué sucursales toman encargos<small>Todas o algunas.</small></span></li>
+      <li><span>Los horarios especiales<small>El 8, el 24, el 25, el 31 y el 1. La web hoy dice: el 24 y el 31, de 8 a 14 de corrido.</small></span></li>
+      <li><span>Qué día llegan las ofertas de la semana<small>Para fijarles un día en el calendario.</small></span></li>
+      <li><span>El acceso a la cuenta de Instagram<small>Como administrador desde Meta Business, sin pasar contraseñas.</small></span></li>
+      <li><span>El presupuesto de publicidad, si se quiere sumar<small>Es aparte del abono y se puede arrancar con poco.</small></span></li>
+      <li><span>Cuánto se vendió para las fiestas del año pasado<small>Aunque sea aproximado, para comparar en enero.</small></span></li>
+    </ol>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Resultados</p>
+      <h2>Cómo vamos a saber si funcionó</h2>
+    </div>
+    <div class="callout">
+      <strong>Cada encargo desde la web llega con la misma frase.</strong>
+      <p>Los botones de la sección de Fiestas abren el WhatsApp de la sucursal elegida con el mensaje ya escrito: “Quiero encargar … para las fiestas”. Así cada sucursal puede contar cuántos pedidos llegaron por la campaña.</p>
+    </div>
+    <div class="grid2">
+      <div class="card"><h3>Encargos por sucursal</h3><p>Los mensajes con la frase de las fiestas, contados por cada sucursal.</p></div>
+      <div class="card"><h3>Gente nueva</h3><p>Cuántas personas vieron los reels y cuántas empezaron a seguir la cuenta.</p></div>
+      <div class="card"><h3>Visitas a la web</h3><p>Cuántos entraron a la web desde Instagram.</p></div>
+      <div class="card"><h3>Comparación</h3><p>Lo vendido estas fiestas contra las del año pasado.</p></div>
+    </div>
+    <p class="lead">El informe con todo esto se entrega la primera semana de enero.</p>
+  </section>
+
+  <footer>Plan de contenido de Instagram para Supercarnes Néstor · Fiestas 2026</footer>
+</div>

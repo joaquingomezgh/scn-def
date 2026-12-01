@@ -1,0 +1,220 @@
+/* Identidad de Supercarnes Néstor, tomada de la web (src/app/globals.css) */
+@font-face {
+  font-family: "Archivo";
+  src: url("assets/fuentes/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: block;
+}
+
+:root {
+  --blanco: #ffffff;
+  --marmol: #f4f3f0;
+  --tinta: #2b2220;
+  --gris: #6e625d;
+  --linea: #e3dfd9;
+  --carmesi: #a3162e;
+  --carmesi-oscuro: #7e0f22;
+  --perejil: #2e6b4a;
+  --fluo: #ffec4a;
+  --rosada: #f6cfc8;
+  --salmon: #e98a7e;
+  --whatsapp: #25d366;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: #fff; }
+body { font-family: "Archivo", system-ui, sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+
+#v { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--blanco); }
+.capa { position: absolute; inset: 0; }
+.escena { position: absolute; inset: 0; visibility: hidden; }
+.escena > * { position: absolute; }
+.centro { position: absolute; left: 0; right: 0; display: flex; justify-content: center; }
+.fila { display: flex; }
+
+/* Pared de azulejos blancos detrás del hero */
+.muro {
+  background-color: var(--blanco);
+  background-image:
+    linear-gradient(var(--linea) 2px, transparent 2px),
+    linear-gradient(90deg, var(--linea) 2px, transparent 2px);
+  background-size: 96px 96px;
+  background-position: -2px -2px;
+}
+
+/* Toldo a rayas con borde festoneado */
+.toldo {
+  --ancho: 64px;
+  position: absolute; left: 0; right: 0; top: 0; height: 120px; z-index: 5;
+  background: repeating-linear-gradient(90deg, var(--carmesi) 0 var(--ancho), var(--blanco) var(--ancho) calc(var(--ancho) * 2));
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--ancho) / 2 + 1px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--ancho) / 2), transparent calc(var(--ancho) / 2 + 0.5px)) bottom / var(--ancho) calc(var(--ancho) / 2) repeat-x;
+  filter: drop-shadow(0 2px 0 #cfc8c0) drop-shadow(0 8px 10px rgb(43 34 32 / 0.12));
+}
+.toldo.chico { --ancho: 40px; height: 64px; position: relative; z-index: 1; }
+
+/* Ambiente de fiestas: atardecer cálido, luces y destellos */
+#noche { background: linear-gradient(180deg, rgba(43, 22, 16, 0.92) 0%, rgba(74, 27, 20, 0.9) 60%, rgba(43, 22, 16, 0.94) 100%); opacity: 0; }
+#bokeh { opacity: 0; pointer-events: none; }
+#bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 140, 0.55) 0%, rgba(255, 190, 110, 0.15) 55%, transparent 70%); }
+#guirnalda { position: absolute; left: 0; top: 40px; z-index: 6; opacity: 0; }
+#focos { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.foco { position: absolute; width: 26px; height: 34px; border-radius: 50% 50% 46% 46%; opacity: 0.2; }
+.foco::before { content: ""; position: absolute; left: 8px; top: -8px; width: 10px; height: 10px; background: #3a2a22; border-radius: 2px; }
+
+/* Paneles blancos con borde fino, como las tarjetas de la web */
+.panel { position: absolute; background: var(--blanco); border: 2px solid var(--linea); box-shadow: 0 14px 34px rgb(43 34 32 / 0.08); }
+
+.titulo { font-family: "Archivo"; font-weight: 800; font-stretch: 125%; letter-spacing: -0.01em; line-height: 1; color: var(--tinta); }
+.cuerpo { font-weight: 500; color: var(--gris); line-height: 1.3; }
+.cuerpo.claro { color: var(--rosada); }
+
+/* Etiqueta amarilla, como "LOS 2 KILOS" de las ofertas */
+.etiqueta {
+  position: absolute; display: inline-block; background: var(--fluo); color: var(--tinta);
+  font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: 30px; padding: 10px 18px; line-height: 1;
+}
+.centro .etiqueta, .panel .etiqueta { position: static; }
+.etiqueta.grande { font-size: 54px; padding: 16px 26px; box-shadow: 0 10px 24px rgb(43 34 32 / 0.18); }
+.etiqueta.roja { background: var(--carmesi); color: #fff; }
+
+.chip { display: inline-block; font-weight: 800; font-stretch: 125%; text-transform: uppercase; font-size: 40px; line-height: 1; padding: 20px 30px; border-radius: 999px; background: var(--blanco); color: var(--tinta); border: 2px solid var(--linea); box-shadow: 0 8px 20px rgb(43 34 32 / 0.08); }
+.chip.verde { background: var(--perejil); color: #fff; border-color: var(--perejil); }
+.chip.gris { background: var(--marmol); color: var(--gris); }
+.chip.rojo { background: var(--carmesi); color: #fff; border-color: var(--carmesi); }
+.chip.oscuro { background: var(--tinta); color: #fff; border-color: var(--tinta); font-size: 32px; }
+.chip.claro { background: rgba(255, 255, 255, 0.12); color: #fff; border-color: rgba(255, 255, 255, 0.35); }
+
+/* Foto pegada a la pared con cinta */
+.polaroid { position: absolute; background: #fff; padding: 16px 16px 16px; box-shadow: 0 24px 50px rgb(43 34 32 / 0.25); }
+.polaroid img { display: block; }
+.polaroid::after, .cartulina::after {
+  content: ""; position: absolute; top: -18px; left: 50%; width: 150px; height: 40px; translate: -50% 0; rotate: -3deg;
+  background: rgba(233, 222, 196, 0.85); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+.polaroid.chico { padding: 12px; }
+.recorte { overflow: hidden; position: relative; }
+.recorte img { display: block; }
+
+/* Cartulinas de color, como las de las ofertas de la semana */
+.cartulina { position: absolute; padding: 40px 50px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 18px 40px rgb(43 34 32 / 0.22); }
+.cartulina b { font-weight: 800; font-stretch: 125%; font-size: 64px; line-height: 1; }
+.cartulina span { font-weight: 700; font-size: 46px; }
+.cartulina.grande { display: block; padding: 60px 60px 64px; }
+.cartulina.grande span { font-size: inherit; font-weight: inherit; }
+.etiqueta { white-space: nowrap; }
+.rosada { background: var(--rosada); color: var(--carmesi-oscuro); }
+.salmon { background: var(--salmon); color: var(--tinta); }
+.bordo { background: var(--carmesi); color: #fff; }
+.fluo { background: var(--fluo); color: var(--tinta); }
+
+/* Celular */
+.cel { position: absolute; aspect-ratio: 1 / 2.05; border-radius: 70px; background: #141110; padding: 18px; box-shadow: 0 40px 90px rgb(43 34 32 / 0.35), inset 0 0 0 3px #3a3330; }
+/* Cada pantalla del celular tapa del todo a la anterior */
+.pantalla > .capa { isolation: isolate; }
+.pantalla { position: relative; width: 100%; height: 100%; border-radius: 54px; overflow: hidden; background: #fff; }
+
+/* Perfil rediseñado */
+.perfil { padding: 54px 26px 22px; }
+.usuario { font-weight: 800; font-size: 28px; }
+.perfil-fila { display: flex; gap: 26px; align-items: center; margin-top: 26px; }
+.avatar { width: 140px; height: 140px; border-radius: 50%; border: 5px solid var(--carmesi); display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: #fff; }
+.avatar img { width: 112px; }
+.avatar.chico { width: 64px; height: 64px; border-width: 0; }
+.avatar.chico img { width: 52px; }
+.destacadas { display: flex; gap: 28px; margin-top: 26px; font-size: 18px; font-weight: 500; }
+.destacadas div { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.destacadas i { width: 92px; height: 92px; border-radius: 50%; border: 5px solid #fff; box-shadow: 0 0 0 3px var(--linea); }
+.grilla { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; transform-origin: 50% 70%; }
+.tile { position: relative; aspect-ratio: 1; overflow: hidden; }
+.tile > img { position: absolute; }
+.tile.foto > img { position: absolute; left: 0; top: 0; }
+.tile.foto::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 55%); }
+.tile b { position: absolute; left: 12px; right: 12px; top: 34px; z-index: 1; font-weight: 800; font-stretch: 125%; font-size: 23px; line-height: 1; color: #fff; text-transform: uppercase; }
+.tile b em { font-style: normal; color: var(--fluo); }
+.tile b.oscuro { color: var(--carmesi-oscuro); top: 14px; }
+.tile .mini { position: absolute; left: 12px; top: 12px; z-index: 1; font-size: 14px; font-weight: 800; color: var(--fluo); text-transform: uppercase; letter-spacing: 0.06em; }
+.tile .mini.roja { color: var(--carmesi); }
+.tile.carmesi { background: var(--carmesi); }
+.tile.fluo { background: var(--fluo); }
+.tile.rosada { background: var(--rosada); }
+.tile.salmon { background: var(--salmon); }
+.tile.marmol { background: var(--marmol); }
+.tile.fluo b.oscuro { top: 34px; }
+
+/* Calcomanía: corte con borde blanco */
+.calco { position: absolute; filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 8px rgb(43 34 32 / 0.25)); }
+
+/* Reel */
+.reel { background: #120d0b; }
+.reel-texto { position: absolute; left: 36px; right: 36px; top: 620px; }
+.reel-texto .mini { color: var(--fluo); font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+.reel::after { content: ""; position: absolute; left: 0; right: 0; top: 440px; height: 330px; background: linear-gradient(180deg, transparent, #120d0b); }
+.reel-texto, .reel-ui, .sticker, .reel .toque { z-index: 2; }
+.reel-ui { position: absolute; right: 26px; bottom: 120px; display: flex; flex-direction: column; gap: 34px; font-size: 40px; color: #fff; }
+.sticker { position: absolute; left: 50%; top: 840px; translate: -50% 0; white-space: nowrap; background: #fff; color: var(--carmesi); border-radius: 16px; padding: 20px 28px; font-weight: 800; font-stretch: 125%; font-size: 30px; text-transform: uppercase; }
+.toque { position: absolute; width: 120px; height: 120px; border-radius: 50%; background: rgba(163, 22, 46, 0.25); border: 5px solid var(--carmesi); opacity: 0; z-index: 3; }
+
+/* Historia */
+.historia { background: var(--marmol); }
+.historia .barras { position: absolute; top: 22px; left: 20px; right: 20px; display: flex; gap: 6px; z-index: 2; }
+.historia .barras i { flex: 1; height: 6px; border-radius: 3px; background: rgba(43, 34, 32, 0.2); }
+.historia .barras i.llena { background: var(--tinta); }
+.historia .toldo.chico { margin-top: 44px; }
+.encuesta { position: absolute; left: 40px; right: 40px; top: 860px; display: flex; gap: 14px; }
+.encuesta span { flex: 1; background: #fff; border: 2px solid var(--linea); border-radius: 18px; padding: 22px 0; text-align: center; font-weight: 800; font-size: 28px; }
+.encuesta span.roja { color: var(--carmesi); }
+.boton-wa { position: absolute; left: 50%; bottom: 80px; translate: -50% 0; white-space: nowrap; background: var(--whatsapp); color: #fff; border-radius: 999px; padding: 24px 40px; font-weight: 800; font-stretch: 125%; font-size: 30px; text-transform: uppercase; }
+
+/* Recorrido */
+.riel { position: absolute; left: 90px; right: 90px; height: 140px; display: flex; justify-content: space-between; }
+.riel-linea, .riel-avance { position: absolute; left: 60px; top: 40px; height: 6px; background: var(--linea); }
+.riel-linea { right: 60px; }
+.riel-avance { background: var(--carmesi); width: 0; }
+.paso { position: relative; width: 120px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.paso i { width: 86px; height: 86px; border-radius: 50%; background: #fff; border: 6px solid var(--linea); color: var(--gris); font-style: normal; font-weight: 800; font-stretch: 125%; font-size: 38px; display: flex; align-items: center; justify-content: center; }
+.paso.activo i { background: var(--carmesi); border-color: var(--carmesi); color: #fff; }
+.paso span { font-weight: 800; font-size: 28px; color: var(--gris); white-space: nowrap; }
+.paso.activo span { color: var(--tinta); }
+.boton { background: var(--carmesi); color: #fff; border-radius: 14px; padding: 22px 30px; font-weight: 800; font-stretch: 125%; font-size: 28px; text-transform: uppercase; white-space: nowrap; display: inline-block; }
+.sucursal { display: flex; justify-content: space-between; background: #fff; border-radius: 16px; padding: 22px 24px; margin-bottom: 12px; font-weight: 700; font-size: 28px; }
+.sucursal span { color: var(--whatsapp); font-weight: 800; }
+.sucursal.elegida { background: var(--carmesi); color: #fff; }
+.sucursal.elegida span { color: #fff; }
+.chat-cabeza { background: #075e54; padding: 64px 24px 22px; display: flex; align-items: center; gap: 16px; color: #fff; }
+.chat-cabeza b { display: block; font-size: 28px; }
+.chat-cabeza span { font-size: 21px; color: #cfe9e5; }
+.burbuja { position: absolute; right: 22px; top: 250px; width: 430px; background: #dcf8c6; border-radius: 22px 4px 22px 22px; padding: 22px 24px; font-size: 29px; line-height: 1.35; font-weight: 500; color: #111; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1); min-height: 80px; }
+.burbuja i { display: block; text-align: right; color: #34b7f1; font-style: normal; font-size: 20px; opacity: 0; }
+.ticket { padding: 34px 40px; border-left: 14px solid var(--whatsapp); box-shadow: 0 30px 80px rgb(43 34 32 / 0.28); }
+
+/* Calendario de las fiestas */
+.fecha { position: absolute; left: 90px; right: 90px; height: 180px; background: #fff; display: flex; align-items: center; gap: 36px; padding-right: 36px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3); }
+.fecha .dia { width: 170px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.fecha .dia small { font-weight: 800; font-stretch: 125%; font-size: 26px; text-transform: uppercase; }
+.fecha .dia b { font-weight: 800; font-stretch: 125%; font-size: 76px; line-height: 1; }
+.fecha p { font-weight: 800; font-stretch: 125%; font-size: 44px; line-height: 1.05; color: var(--tinta); }
+
+/* Todo el año */
+.meses { position: absolute; left: 80px; right: 80px; top: 830px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.meses div { background: #fff; border: 2px solid var(--linea); box-shadow: 0 10px 24px rgb(43 34 32 / 0.08); height: 200px; padding: 20px; font-weight: 800; font-stretch: 125%; font-size: 36px; text-transform: uppercase; position: relative; }
+.meses div i { position: absolute; left: 20px; bottom: 22px; width: 150px; height: 30px; background:
+  radial-gradient(circle, var(--carmesi) 13px, transparent 14px) 0 0 / 50px 30px no-repeat,
+  radial-gradient(circle, var(--salmon) 13px, transparent 14px) 50px 0 / 50px 30px no-repeat,
+  radial-gradient(circle, var(--fluo) 13px, transparent 14px) 100px 0 / 50px 30px no-repeat; }
+.leyenda { position: absolute; left: 80px; right: 80px; top: 1520px; display: flex; gap: 40px; font-weight: 700; font-size: 36px; color: var(--gris); }
+.leyenda span { display: flex; align-items: center; gap: 14px; }
+.leyenda i { width: 28px; height: 28px; border-radius: 50%; display: inline-block; box-shadow: 0 0 0 2px var(--linea); }
+
+/* Cierre */
+.ganancia { left: 80px; right: 80px; height: 250px; display: flex; align-items: center; gap: 44px; padding: 0 56px; }
+.ganancia i { width: 120px; height: 120px; flex-shrink: 0; border-radius: 28px; background: var(--carmesi); color: #fff; font-style: normal; font-weight: 800; font-size: 72px; display: flex; align-items: center; justify-content: center; }
+.ganancia .titulo { font-size: 64px; line-height: 1.02; }
+.logo-cartel { filter: drop-shadow(0 1px 0 #cfc8c0) drop-shadow(0 16px 22px rgb(43 34 32 / 0.16)); }
+
+/* Ícono simple de Instagram */
+.ig { width: 140px; height: 140px; border-radius: 38px; border: 12px solid var(--carmesi); position: relative; flex-shrink: 0; }
+.ig div { position: absolute; inset: 26px; border-radius: 50%; border: 12px solid var(--carmesi); }
+.ig::after { content: ""; position: absolute; right: 16px; top: 16px; width: 16px; height: 16px; border-radius: 50%; background: var(--carmesi); }

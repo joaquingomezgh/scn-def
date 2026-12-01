@@ -1,0 +1,307 @@
+<title>Manual de piezas Néstor</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Lobster&display=swap">
+<style>
+  /* Layout: una columna angosta como el calendario; reglas arriba, fichas de cada pieza abajo */
+  :root {
+    --bg: #ffffff;
+    --panel: #f4f3f0;
+    --fg: #2b2220;
+    --muted: #6e625d;
+    --line: #e3dfd9;
+    --accent: #a3162e;
+    --accent-ink: #ffffff;
+    --green: #2e6b4a;
+    --green-ink: #ffffff;
+    --fluo: #ffec4a;
+    --fluo-ink: #2b2220;
+    --tbd-bg: #fde7e3;
+    --tbd-ink: #8a1226;
+    --display: "Archivo", system-ui, sans-serif;
+    --body: "Archivo", system-ui, sans-serif;
+    --fiesta: "Lobster", "Brush Script MT", cursive;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1c1716; --panel: #262019; --fg: #f3ece8; --muted: #b3a7a1; --line: #3a312d;
+      --accent: #e0475e; --accent-ink: #1c1716; --green: #6fbf93; --green-ink: #1c1716;
+      --fluo: #ffec4a; --fluo-ink: #2b2220; --tbd-bg: #4a2228; --tbd-ink: #ffc2cb;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #1c1716; --panel: #262019; --fg: #f3ece8; --muted: #b3a7a1; --line: #3a312d;
+    --accent: #e0475e; --accent-ink: #1c1716; --green: #6fbf93; --green-ink: #1c1716;
+    --fluo: #ffec4a; --fluo-ink: #2b2220; --tbd-bg: #4a2228; --tbd-ink: #ffc2cb;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--body); font-size: 16px; line-height: 1.55;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 64px;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 56px; }
+  h1, h2, h3 { font-family: var(--display); font-variation-settings: "wdth" 125; letter-spacing: -0.01em; text-wrap: balance; margin: 0; line-height: 1.1; }
+  h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 800; }
+  h2 { font-size: 1.5rem; font-weight: 800; }
+  h3 { font-size: 1.05rem; font-weight: 700; }
+  p { margin: 0; }
+  .lead { color: var(--muted); max-width: 62ch; }
+  .eyebrow { font-size: .75rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  section { display: grid; gap: 20px; }
+  header { display: grid; gap: 16px; }
+  .toldo {
+    height: 40px; margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+    background: repeating-linear-gradient(90deg, var(--accent) 0 28px, var(--bg) 28px 56px);
+    -webkit-mask: radial-gradient(circle at 14px 0, #000 14px, transparent 14.5px) bottom / 28px 14px repeat-x, linear-gradient(#000 0 0) top / 100% 27px no-repeat;
+            mask: radial-gradient(circle at 14px 0, #000 14px, transparent 14.5px) bottom / 28px 14px repeat-x, linear-gradient(#000 0 0) top / 100% 27px no-repeat;
+  }
+  .fiesta { font-family: var(--fiesta); color: var(--accent); font-weight: 400; font-variation-settings: normal; letter-spacing: 0; }
+  .tbd { background: var(--tbd-bg); color: var(--tbd-ink); padding: 0 5px; border-radius: 3px; font-weight: 700; white-space: nowrap; }
+
+  /* Lo que mide Instagram */
+  .signals { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .signal { background: var(--panel); border-radius: 6px; padding: 16px; display: grid; gap: 6px; align-content: start; }
+  .signal b { font-family: var(--display); font-variation-settings: "wdth" 125; font-size: 1.15rem; }
+  .signal p { font-size: .9rem; color: var(--muted); }
+
+  /* Línea de tiempo de un reel, a escala sobre 20 s */
+  .timeline { display: grid; gap: 8px; }
+  .bar { display: flex; height: 44px; border-radius: 4px; overflow: hidden; font-size: .78rem; font-weight: 700; }
+  .bar span { display: flex; align-items: center; justify-content: center; padding: 0 6px; text-align: center; line-height: 1.1; min-width: 0; }
+  .b1 { background: var(--accent); color: var(--accent-ink); }
+  .b2 { background: var(--fluo); color: var(--fluo-ink); }
+  .b3 { background: var(--panel); color: var(--fg); }
+  .b4 { background: var(--green); color: var(--green-ink); }
+  .ticks { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; }
+  ol.steps li { counter-increment: n; display: grid; grid-template-columns: 2rem 1fr; gap: 10px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  ol.steps li::before { content: counter(n); font-family: var(--display); font-variation-settings: "wdth" 125; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+  ol.steps li span { min-width: 0; }
+  ol.steps small { display: block; color: var(--muted); font-size: .88rem; }
+  ul.rules { margin: 0; padding-left: 1.1rem; display: grid; gap: 8px; }
+  ul.rules li::marker { color: var(--accent); }
+
+  .hooks { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .hook { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; display: grid; gap: 6px; align-content: start; }
+  .hook .name { font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; color: var(--accent); }
+  .hook q { font-family: var(--display); font-variation-settings: "wdth" 110; font-weight: 700; quotes: "“" "”"; }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; min-width: 620px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); background: var(--panel); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.d { font-family: var(--display); font-variation-settings: "wdth" 115; font-weight: 800; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  td.n { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 700; }
+  td em { font-style: normal; color: var(--muted); }
+
+  .specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .spec { background: var(--panel); border-radius: 6px; padding: 16px; display: grid; gap: 4px; }
+  .spec b { font-family: var(--display); font-variation-settings: "wdth" 115; font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+  .spec small { color: var(--muted); font-size: .85rem; }
+  .callout { background: var(--fluo); color: var(--fluo-ink); padding: 18px 20px; border-radius: 4px; display: grid; gap: 6px; transform: rotate(-0.6deg); }
+  .callout strong { font-family: var(--display); font-variation-settings: "wdth" 120; font-size: 1.1rem; }
+  .src { font-size: .82rem; color: var(--muted); display: grid; gap: 4px; }
+  .src a { color: var(--muted); }
+  footer { font-size: .85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 16px; }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="toldo" aria-hidden="true"></div>
+    <p class="eyebrow">Supercarnes Néstor · Instagram</p>
+    <h1>Manual de <span class="fiesta">piezas</span></h1>
+    <p class="lead">Cómo se arma cada reel, carrusel e historia para que la gente frene, mire hasta el final, lo mande a la familia y encargue. Las reglas valen para todas las campañas. Abajo están las fichas de las piezas de diciembre.</p>
+  </header>
+
+  <section>
+    <div>
+      <p class="eyebrow">Lo que mira Instagram</p>
+      <h2>Tres señales deciden el alcance</h2>
+    </div>
+    <p class="lead">El jefe de Instagram dijo que las tres señales que más pesan son el tiempo de reproducción, los me gusta y los envíos por mensaje. Los envíos son los que más cuentan para llegar a gente que no sigue la cuenta. Por eso cada pieza se diseña para una de estas tres cosas, además de encargar.</p>
+    <div class="signals">
+      <div class="signal"><b>Que lo miren entero</b><p>Lo que importa es el porcentaje que se ve, no la duración. Un reel corto visto hasta el final rinde más que uno largo que abandonan.</p></div>
+      <div class="signal"><b>Que lo manden</b><p>En las fiestas es natural: “mandáselo a quien cocina en Navidad”. Cada envío lo muestra a gente nueva.</p></div>
+      <div class="signal"><b>Que lo guarden</b><p>Las guías útiles (cuánto llevar, qué corte para cada plato) se guardan y se vuelven a abrir el día de encargar.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Reels</p>
+      <h2>La fórmula de los 4 tiempos</h2>
+    </div>
+    <p class="lead">Los estudios no se ponen de acuerdo en una duración ideal. Coinciden en que manda la retención y en que los reels cortos se ven más veces completos. Como nuestros reels son animados y no tienen a una persona hablando, los hacemos cortos: de 12 a 25 segundos los de pedido, y hasta 40 los de receta.</p>
+    <div class="timeline" role="img" aria-label="Reel de 20 segundos: gancho de 0 a 2, promesa de 2 a 5, valor de 5 a 16, pedido de 16 a 20">
+      <div class="bar"><span class="b1" style="flex:2">Gancho</span><span class="b2" style="flex:3">Promesa</span><span class="b3" style="flex:11">Valor: el producto, los pasos</span><span class="b4" style="flex:4">Pedido</span></div>
+      <div class="ticks"><span>0 s</span><span>5 s</span><span>10 s</span><span>15 s</span><span>20 s</span></div>
+    </div>
+    <ol class="steps">
+      <li><span>Gancho, de 0 a 2 segundos<small>La frase en pantalla grande y la voz arrancan juntas en el primer cuadro, sin logo ni introducción. Desde el cuadro 1 hay movimiento: zoom, corte o un texto que entra.</small></span></li>
+      <li><span>Promesa, hasta el segundo 5<small>Qué se lleva el que se queda: “en 3 pasos”, “sin pasar el 24 en la cocina”.</small></span></li>
+      <li><span>Valor<small>El producto o los pasos, con un cambio de imagen cada 2 o 3 segundos para que la vista no se vaya.</small></span></li>
+      <li><span>Pedido, los últimos 3 o 4 segundos<small>Una sola acción: “Encargalo por WhatsApp a tu sucursal, link en la bio”. El cierre empalma con el principio para que se repita solo.</small></span></li>
+    </ol>
+    <ul class="rules">
+      <li><strong>Subtítulos siempre</strong>, grandes y en la zona segura: mucha gente mira sin sonido.</li>
+      <li><strong>La misma voz de ElevenLabs</strong> en toda la campaña, con música baja debajo.</li>
+      <li><strong>Zona segura:</strong> nada importante en los 270 px de arriba, los 670 px de abajo ni los 120 px de la derecha, que es donde Instagram pone su interfaz.</li>
+      <li><strong>Portada propia</strong> con el título en el centro, porque el perfil muestra un recorte de 3:4 desde el medio.</li>
+      <li><strong>Reel de prueba:</strong> si la cuenta tiene la opción, el reel de los 3 pasos se puede probar primero solo con gente que no sigue la cuenta.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Ganchos</p>
+      <h2>Cinco fórmulas para frenar el dedo</h2>
+    </div>
+    <div class="hooks">
+      <div class="hook"><span class="name">Pregunta con problema</span><q>¿Todavía no sabés qué poner en la mesa de Navidad?</q></div>
+      <div class="hook"><span class="name">Error o secreto</span><q>El vitel toné se hace el día antes. Si no, no es lo mismo.</q></div>
+      <div class="hook"><span class="name">Número concreto</span><q>Tu pedido de Navidad, en 3 pasos y sin hacer fila.</q></div>
+      <div class="hook"><span class="name">Urgencia real</span><q>Quedan 3 días para encargar lo de Navidad.</q></div>
+      <div class="hook"><span class="name">Le habla a alguien</span><q>Esto es para el que siempre se olvida de encargar.</q></div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Carruseles</p>
+      <h2>Que deslicen hasta el final</h2>
+    </div>
+    <p class="lead">En los datos, los mejores resultados aparecen entre 3 y 10 placas. Los carruseles de 3 a 5 tienen buena interacción y los de 7 a 10 se guardan más. Elegimos la cantidad según el objetivo de cada uno.</p>
+    <ol class="steps">
+      <li><span>Placa 1: la promesa<small>Un título que diga qué se lleva el que desliza (“Cuánta carne por persona para Navidad”), con una flecha o un elemento cortado en el borde que invite a pasar.</small></span></li>
+      <li><span>Placa 2: la que retiene<small>Tiene que poder leerse sola: si alguien no deslizó, Instagram puede volver a mostrarle el carrusel desde acá.</small></span></li>
+      <li><span>Placas del medio: una idea por placa<small>Poco texto, la foto grande y un fondo que sigue de una placa a la otra para que se sienta continuo.</small></span></li>
+      <li><span>Última placa: el pedido<small>Encargar más una acción de interacción: guardalo, mandáselo o etiquetá a alguien.</small></span></li>
+    </ol>
+    <ul class="rules">
+      <li><strong>Tamaño 1080 × 1350 (4:5).</strong> Lo importante va en el centro, porque el perfil lo recorta a 3:4.</li>
+      <li><strong>El texto del posteo:</strong> la primera línea repite el gancho, después dos o tres líneas útiles, el pedido y una pregunta fácil para comentar. Al final, de 3 a 5 hashtags de la zona.</li>
+      <li><strong>Responder todos los comentarios</strong> el mismo día. Cada respuesta suma a la conversación del posteo.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Historias</p>
+      <h2>Primero que toquen, después que encarguen</h2>
+    </div>
+    <ul class="rules">
+      <li><strong>Las encuestas son lo que más interacción trae.</strong> Quien responde una suele ver las historias siguientes. Por eso la encuesta va antes que el pedido.</li>
+      <li><strong>El sticker de link con un texto que diga qué hay del otro lado:</strong> “Encargá acá”, no “Link”.</li>
+      <li><strong>Cuenta regresiva de Instagram</strong> con la fecha límite, para que la gente active el recordatorio.</li>
+      <li><strong>Zona segura:</strong> nada importante en los 250 px de arriba ni en los 250 px de abajo, y lugar libre para el sticker.</li>
+      <li><strong>Responder las respuestas a las historias,</strong> y lo que sea un pedido derivarlo al WhatsApp de la sucursal.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Medidas</p>
+      <h2>Formatos de entrega</h2>
+    </div>
+    <div class="specs">
+      <div class="spec"><span>Reel</span><b>1080 × 1920</b><small>9:16, 30 cuadros por segundo, portada aparte</small></div>
+      <div class="spec"><span>Carrusel</span><b>1080 × 1350</b><small>4:5, de 3 a 10 placas</small></div>
+      <div class="spec"><span>Historia</span><b>1080 × 1920</b><small>9:16, con lugar para el sticker</small></div>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Diciembre</p>
+      <h2>Los 10 reels</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Día</th><th>Dura</th><th>Gancho</th><th>Busca</th><th>Pedido final</th></tr></thead>
+        <tbody>
+          <tr><td class="d">Jue 3</td><td class="n">20 s</td><td>“¿Todavía no sabés qué poner en la mesa de Navidad?” <em>Pregunta</em></td><td>Envíos</td><td>Encargalo a tu sucursal, link en la bio</td></tr>
+          <tr><td class="d">Vie 4</td><td class="n">20 s</td><td>“Una picada de Navidad sin esto está incompleta.” <em>Secreto</em></td><td>Envíos</td><td>Mandáselo a quien arma la picada</td></tr>
+          <tr><td class="d">Lun 7</td><td class="n">15 s</td><td>“Tu pedido de Navidad, en 3 pasos y sin hacer fila.” <em>Número</em></td><td>Gente nueva</td><td>Entrá al link de la bio y elegí tu sucursal</td></tr>
+          <tr><td class="d">Jue 10</td><td class="n">35–40 s</td><td>“El vitel toné se hace el día antes. Si no, no es lo mismo.” <em>Secreto</em></td><td>Guardados</td><td>Guardalo y encargá el peceto</td></tr>
+          <tr><td class="d">Lun 14</td><td class="n">20 s</td><td>“Navidad sin pasarte el 24 en la cocina.” <em>Promesa</em></td><td>Envíos</td><td>Encargalos y van directo al horno</td></tr>
+          <tr><td class="d">Sáb 19</td><td class="n">12 s</td><td>“Quedan pocos días para encargar lo de Navidad.” <em>Urgencia</em> <span class="tbd">fecha</span></td><td>Encargos</td><td>Encargá hoy, link en la bio</td></tr>
+          <tr><td class="d">Lun 21</td><td class="n">12 s</td><td>“Mañana se cierran los encargos de Navidad.” <em>Urgencia</em> <span class="tbd">fecha</span></td><td>Encargos</td><td>Encargá hoy, link en la bio</td></tr>
+          <tr><td class="d">Mié 23</td><td class="n">15 s</td><td>“Esto es para el que se olvidó de encargar.” <em>Le habla a alguien</em></td><td>Envíos y visitas al local</td><td>Mañana vení de 8 a 14. Mandáselo al olvidadizo</td></tr>
+          <tr><td class="d">Lun 28</td><td class="n">25 s</td><td>“El asado del 31 se arma hoy, no el 31.” <em>Secreto</em></td><td>Envíos</td><td>Encargalo a tu sucursal, link en la bio</td></tr>
+          <tr><td class="d">Mié 30</td><td class="n">12 s</td><td>“¿No encargaste para el 31? Tranqui.” <em>Pregunta</em></td><td>Visitas al local</td><td>Mañana de 8 a 14, tenemos todo para el asado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Diciembre</p>
+      <h2>Los 15 posteos</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Día</th><th>Placas</th><th>Placa 1</th><th>Busca</th><th>Última placa</th></tr></thead>
+        <tbody>
+          <tr><td class="d">Mar 1</td><td class="n">7</td><td>“Este año, Navidad sin corridas”</td><td>Encargos</td><td>Cómo encargar en 3 pasos. Mandáselo a quien organiza</td></tr>
+          <tr><td class="d">Jue 3, 10 y 17</td><td class="n">6–9</td><td>“Ofertas de la semana”, con el producto estrella</td><td>Ventas</td><td>Guardalo para ir a comprar. Etiquetá a quien hace las compras</td></tr>
+          <tr><td class="d">Sáb 5</td><td class="n">7</td><td>“Qué corte pedir para cada plato de Navidad”</td><td>Guardados</td><td>Guardalo para cuando encargues</td></tr>
+          <tr><td class="d">Mié 9</td><td class="n">8</td><td>“Cuánta carne por persona para Navidad” <span class="tbd">cantidades con Néstor</span></td><td>Guardados y envíos</td><td>Mandáselo a quien hace las compras</td></tr>
+          <tr><td class="d">Sáb 12</td><td class="n">5</td><td>“La mesa fría que se hace sola”</td><td>Guardados</td><td>Encargá el pollo arrollado y el matambre</td></tr>
+          <tr><td class="d">Mié 16</td><td class="n">9</td><td>“Matambre arrollado en 7 pasos”</td><td>Guardados</td><td>Guardalo y encargá el matambre</td></tr>
+          <tr><td class="d">Vie 18</td><td class="n">5</td><td>“Fiestas: lo que tenés que saber”</td><td>Información</td><td>Fechas límite y link en la bio <span class="tbd">fechas</span></td></tr>
+          <tr><td class="d">Lun 21</td><td class="n">3</td><td>“Hasta cuándo encargar”</td><td>Encargos</td><td>Navidad y Año Nuevo, las dos fechas <span class="tbd">fechas</span></td></tr>
+          <tr><td class="d">Mar 22</td><td class="n">3</td><td>“¿No encargaste? Tranqui.”</td><td>Visitas al local</td><td>El 24 de 8 a 14, en todas las sucursales</td></tr>
+          <tr><td class="d">Jue 24</td><td class="n">1</td><td>Saludo de Navidad</td><td>Me gusta</td><td>—</td></tr>
+          <tr><td class="d">Sáb 26</td><td class="n">5</td><td>“El asado de Año Nuevo, sin corridas”</td><td>Encargos</td><td>Encargá antes del <span class="tbd">fecha</span></td></tr>
+          <tr><td class="d">Mar 29</td><td class="n">3</td><td>“Hoy es el último día para encargar”</td><td>Encargos</td><td>El 31 abrimos de 8 a 14</td></tr>
+          <tr><td class="d">Vie 1/1</td><td class="n">1</td><td>Saludo de Año Nuevo</td><td>Me gusta</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead">Las cantidades por persona del 9/12 las tiene que confirmar Néstor antes de publicar: es una guía que la gente va a guardar y usar para encargar.</p>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">Después de publicar</p>
+      <h2>Qué mirar cada domingo</h2>
+    </div>
+    <div class="callout">
+      <strong>Tres números por pieza, de las estadísticas de Instagram.</strong>
+      <p>Reels: tiempo promedio visto y envíos. Carruseles: guardados y envíos. Historias: toques al link y respuestas a la encuesta. Con eso decidimos qué fórmula repetir la semana siguiente.</p>
+    </div>
+    <p class="src">Las cifras de este manual son de estudios de terceros, no de Instagram, y no siempre coinciden. Son un punto de partida: a partir de la segunda semana manda lo que muestren las estadísticas de la cuenta.</p>
+  </section>
+
+  <section>
+    <div>
+      <p class="eyebrow">De dónde sale</p>
+      <h2>Fuentes</h2>
+    </div>
+    <div class="src">
+      <a href="https://www.wavevision.io/blog/instagram-reels-length-what-performs-best-in-2026">Wavevision: duración de reels (estudio de Socialinsider sobre 6 millones de reels)</a>
+      <a href="https://www.highviz.io/blog/how-long-should-instagram-reels-be/">Highviz: los reels de menos de 15 s son los más vistos hasta el final</a>
+      <a href="https://www.feedhive.com/blog/instagram-carousel-size">FeedHive: interacción según la cantidad de placas</a>
+      <a href="https://inite.digital/en/blog/instagram-carousel-slides-count">Inite: placas y guardados</a>
+      <a href="https://personaxpand.com/blog/instagram-algorithm">PersonaXpand: las señales que nombró Adam Mosseri</a>
+      <a href="https://www.zoomsphere.com/blog/instagram-algorithm-2026-what-actually-gets-reach">ZoomSphere: el peso de los envíos en 2026</a>
+      <a href="https://buffer.com/resources/instagram-stories-research">Buffer: historias</a>
+      <a href="https://skedsocial.com/blog/ideas-to-boost-interactions-on-instagram-stories-in-2026">Sked Social: stickers e interacción en historias</a>
+      <a href="https://www.hopperhq.com/blog/instagram-reel-size/">Hopper HQ: tamaños y zona segura de reels</a>
+      <a href="https://www.linearity.io/blog/instagram-size-guide/">Linearity: recorte 3:4 del perfil</a>
+      <a href="https://creators.instagram.com/blog/instagram-trial-reels">Instagram: reels de prueba</a>
+      <a href="https://tryotter.com/blog/toolkit/ideas-for-promoting-your-restaurant-on-instagram-reels">Otter: reels para gastronomía</a>
+    </div>
+  </section>
+
+  <footer>Manual de piezas de Instagram para Supercarnes Néstor · se actualiza con las estadísticas de cada campaña</footer>
+</div>

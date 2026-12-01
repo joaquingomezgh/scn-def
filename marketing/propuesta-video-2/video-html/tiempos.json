@@ -1,0 +1,48 @@
+{
+  "tempo": 1.08,
+  "total": 101.783,
+  "bloques": [
+    {
+      "bloque": 1,
+      "inicio": 0.4,
+      "fin": 13.659,
+      "origen": 0
+    },
+    {
+      "bloque": 2,
+      "inicio": 14.209,
+      "fin": 27.589,
+      "origen": 15.33
+    },
+    {
+      "bloque": 3,
+      "inicio": 28.139,
+      "fin": 40.139,
+      "origen": 30.78
+    },
+    {
+      "bloque": 4,
+      "inicio": 40.689,
+      "fin": 53.772,
+      "origen": 44.82
+    },
+    {
+      "bloque": 5,
+      "inicio": 54.322,
+      "fin": 74.794,
+      "origen": 60
+    },
+    {
+      "bloque": 6,
+      "inicio": 75.344,
+      "fin": 86.641,
+      "origen": 83.18
+    },
+    {
+      "bloque": 7,
+      "inicio": 87.191,
+      "fin": 101.783,
+      "origen": 96.38
+    }
+  ]
+}

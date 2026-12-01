@@ -1,0 +1,13 @@
+{
+  "name": "propuesta-video-html",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "5.2.0",
+    "gsap": "3.12.5",
+    "playwright": "1.49.1"
+  }
+}
