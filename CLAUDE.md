@@ -33,6 +33,7 @@ Este sitio web es una **landing page y hub digital para Supercarnes Néstor**, u
   - `public/ofertas/<mismo-nombre>.webp`: la versión recortada sin fondo, mejorada y lista para la web. Cada oferta la usa con `image: "/ofertas/vacio.webp"`.
   - Para procesar fotos nuevas: `marketing/procesar-cortes.py` (las instrucciones están en su encabezado). Revisá cada recorte antes de usarlo.
   - Si un producto no tiene foto, la cartulina se muestra sin imagen. No borres fotos de la biblioteca aunque hoy no estén en oferta.
+- **Sección de Fiestas:** productos para encargar, cuenta regresiva y horario del 24 y el 31 en `src/data/holidays.ts`. Desaparece sola al pasar `endsAt`. Usa fotos enteras de platos (sin recortar) en `public/fiestas/`, que salen de `marketing/fiestas-fotos/`. Los cortes del asado (`grill` en el mismo archivo) usan los recortes de la biblioteca de cortes. Mesa y asado son vidriera: se encarga todo junto con un solo botón de WhatsApp, siempre con el aviso de esperar la respuesta de la sucursal. Lobster va solo en la portada; los títulos de la sección usan Fraunces (`font-carta`).
 
 ## 6. Hosting y Ramas
 - **Hosting:** Cloudflare Workers, en https://supercarnesnestor.com (dominio comprado en Cloudflare Registrar y conectado en `wrangler.jsonc`). `www.supercarnesnestor.com` redirige al dominio sin www con un `redirects()` en `next.config.ts` (no depende del panel de Cloudflare). La dirección vieja de workers.dev está apagada; para ver cambios antes de publicar se usa `npm run preview`.
@@ -48,3 +49,7 @@ El sitio tiene que poder mudarse a otro hosting cambiando solo la configuración
 - **En `src/` solo Next.js y estándares web:** nada de `getCloudflareContext`, imports `cloudflare:*`, `env` de Workers ni URLs `/cdn-cgi/`. Las imágenes van con `next/image`, sin un loader de Cloudflare.
 - **No usar servicios propios de Cloudflare para la aplicación:** KV, D1, R2, Durable Objects, Queues, Workers AI o similares. Si hace falta guardar datos o archivos, elegir una opción que funcione en cualquier hosting.
 - **Excepciones:** si una función no se puede resolver sin atarse a Cloudflare, frenar y consultarlo con el usuario antes de implementarla.
+
+## 8. Contenido de Instagram
+- Para armar reels, carruseles, historias o la tanda de la semana, usar la skill `/contenido-instagram` (`.claude/skills/contenido-instagram/SKILL.md`). Tiene los límites, el orden de trabajo (idea → pedir recursos → producir → entregar) y las fórmulas.
+- Las campañas viven en `marketing/instagram/<campaña>/` (calendario, `recursos/` que sube el usuario y `piezas/` terminadas).

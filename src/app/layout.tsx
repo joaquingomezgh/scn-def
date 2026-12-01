@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Fraunces, Lobster } from "next/font/google";
 import { SITE_URL } from "@/data/site";
 import "./globals.css";
 
@@ -8,6 +8,21 @@ const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
   axes: ["wdth"],
+});
+
+// Letra de cartel pintado a mano, solo para "Navidad y Año Nuevo" en la portada de Fiestas
+const lobster = Lobster({
+  variable: "--font-lobster",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+// Serif cálida, como la carta de un restaurante clásico: títulos y números de la sección de Fiestas
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  axes: ["SOFT", "opsz"],
 });
 
 export const metadata: Metadata = {
@@ -32,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-AR" className={`${archivo.variable} h-full antialiased`}>
+    <html lang="es-AR" className={`${archivo.variable} ${lobster.variable} ${fraunces.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>
   );

@@ -9,17 +9,22 @@ const tick = (cb: () => void) => {
 
 // La promo mientras esté vigente, y los segundos que le quedan. Vencida, devuelve null y todo lo que
 // la usa (sección y link del menú) desaparece sin tener que tocar el código
-function useActive<T extends { endsAt: string }>(promo: T | null) {
-  const now = useSyncExternalStore(
+export function useActive<T extends { endsAt: string }>(promo: T | null) {
+  const now = useNow();
+  if (!promo) return { promo: null, secondsLeft: null, now };
+
+  const end = Math.floor(new Date(promo.endsAt).getTime() / 1000);
+  if (now !== null && now >= end) return { promo: null, secondsLeft: null, now };
+  return { promo, secondsLeft: now === null ? null : end - now, now };
+}
+
+// La hora actual en segundos, o null en el servidor
+export function useNow() {
+  return useSyncExternalStore(
     tick,
     () => Math.floor(Date.now() / 1000),
     () => null,
   );
-  if (!promo) return { promo: null, secondsLeft: null };
-
-  const end = Math.floor(new Date(promo.endsAt).getTime() / 1000);
-  if (now !== null && now >= end) return { promo: null, secondsLeft: null };
-  return { promo, secondsLeft: now === null ? null : end - now };
 }
 
 export function useActiveOffer() {

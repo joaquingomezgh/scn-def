@@ -15,6 +15,8 @@
   --color-carne-salmon: #e98a7e;
 
   --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-fiesta: var(--font-lobster), "Brush Script MT", cursive;
+  --font-carta: var(--font-fraunces), Georgia, serif; /* títulos de Fiestas */
 }
 
 body {
@@ -245,4 +247,167 @@ body {
 
 .leaflet-tile-pane {
   filter: saturate(0.3) contrast(0.95);
+}
+
+/* Guirnalda de lucecitas arriba de la sección de Fiestas: un cable que cuelga y focos que titilan de a turnos */
+.guirnalda {
+  height: 34px;
+  background-image:
+    radial-gradient(circle at 50% 70%, #ffec4a 4px, rgb(255 236 74 / 0.35) 5px, transparent 10px),
+    radial-gradient(circle at 50% 70%, #fff 4px, rgb(255 255 255 / 0.3) 5px, transparent 10px),
+    radial-gradient(30px 16px at 50% 0, transparent 14px, rgb(255 255 255 / 0.35) 15px, transparent 16px);
+  background-size: 56px 34px, 56px 34px, 28px 34px;
+  background-position: 0 0, 28px 0, 0 0;
+  background-repeat: repeat-x;
+  animation: titilar 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes titilar {
+  from {
+    opacity: 0.65;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Nieve que cae sobre la portada de Fiestas: dos capas de copos a distinta velocidad para dar profundidad */
+.nieve::before,
+.nieve::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat;
+}
+
+.nieve::before {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgb(255 255 255 / 0.9) 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.7) 1px, transparent 2px),
+    radial-gradient(circle at 45% 85%, rgb(255 255 255 / 0.8) 1.5px, transparent 2.5px);
+  background-size: 160px 160px;
+  animation: nevar 14s linear infinite;
+}
+
+.nieve::after {
+  background-image:
+    radial-gradient(circle at 35% 15%, rgb(255 255 255 / 0.95) 2.5px, transparent 3.5px),
+    radial-gradient(circle at 80% 55%, rgb(255 255 255 / 0.75) 2px, transparent 3px);
+  background-size: 260px 260px;
+  animation: nevar-lento 22s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes nevar {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 40px 160px;
+  }
+}
+
+@keyframes nevar-lento {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -50px 260px;
+  }
+}
+
+/* Bolitas de árbol colgadas del techo y cartel de horarios colgado de la guirnalda: se mecen apenas */
+.colgante {
+  transform-origin: top center;
+  animation: mecer 4.5s ease-in-out infinite alternate;
+}
+
+@keyframes mecer {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 3deg;
+  }
+}
+
+.cartel-fiestas {
+  transform-origin: top center;
+  animation: mecer-cartel 6s ease-in-out infinite alternate;
+}
+
+@keyframes mecer-cartel {
+  from {
+    rotate: -1.5deg;
+  }
+  to {
+    rotate: 1deg;
+  }
+}
+
+/* Fondo bordó con copitos y estrellas muy suaves, para la parte de los productos */
+.copitos {
+  background-color: var(--color-carmesi-oscuro);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 76v16M82 84h16M84.3 78.3l11.4 11.4M95.7 78.3L84.3 89.7'/%3E%3Ccircle cx='88' cy='26' r='2' fill='%23fff' fill-opacity='.12' stroke='none'/%3E%3Ccircle cx='24' cy='92' r='1.5' fill='%23fff' fill-opacity='.12' stroke='none'/%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+/* El asado de las fiestas: la vitrina de una carnicería premium. Carbón con un dejo de vino arriba,
+   como la luz de la cámara, para que los cortes brillen solos. */
+.vitrina {
+  background-color: #140d0c;
+  background-image:
+    radial-gradient(ellipse 70% 38% at 50% 0%, rgb(126 15 34 / 0.38), transparent 75%),
+    linear-gradient(180deg, #1c1211 0%, #120b0a 100%);
+  color: #fff;
+}
+
+/* Cada corte bajo su propio foco cálido, con la sombra donde apoya */
+.foco {
+  background-image: radial-gradient(ellipse 52% 46% at 50% 48%, rgb(255 210 160 / 0.22), rgb(255 210 160 / 0.07) 58%, transparent 74%);
+}
+.foco::after {
+  content: "";
+  position: absolute;
+  left: 20%;
+  right: 20%;
+  bottom: 4%;
+  height: 14%;
+  background-image: radial-gradient(closest-side, rgb(0 0 0 / 0.7), transparent);
+}
+
+/* Rejilla de parrilla: barras de hierro paralelas con brillo, sobre carbón (vidriera del asado y su acceso) */
+.rejilla {
+  background-color: #231a17;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 50% 110%, rgb(255 110 40 / 0.28), transparent 70%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 24px,
+      rgb(20 14 12 / 0.9) 24px 25px,
+      rgb(130 120 115 / 0.75) 25px 27px,
+      rgb(210 200 195 / 0.35) 27px 28px,
+      transparent 28px 30px
+    );
+  box-shadow: inset 0 0 0 3px #3a302c, inset 0 10px 24px rgb(0 0 0 / 0.5);
+}
+
+/* Mantel a cuadros, como el de la mesa de las fiestas */
+.mantel {
+  background-color: #fbf6ea;
+  background-image:
+    linear-gradient(90deg, rgb(163 22 46 / 0.32) 50%, transparent 50%),
+    linear-gradient(rgb(163 22 46 / 0.32) 50%, transparent 50%);
+  background-size: 30px 30px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .guirnalda,
+  .nieve::before,
+  .nieve::after,
+  .colgante,
+  .cartel-fiestas {
+    animation: none;
+  }
 }
