@@ -14,13 +14,16 @@ const BORDO = "bg-carmesi-oscuro text-white";
 const ROSADO = "bg-carne-rosada text-tinta";
 const SALMON = "bg-carne-salmon text-tinta";
 const PAPERS = [ROJO, ROSADO, BORDO, SALMON, ROSADO, ROJO, SALMON, BORDO];
+// Con 9 o 10 ofertas el escritorio va en filas de a 5, y ahí este otro orden es el que no repite color pegado
+const PAPERS_DE_A_5 = [ROJO, ROSADO, BORDO, SALMON];
 const TILTS = ["-rotate-2", "rotate-1", "-rotate-1", "rotate-2", "rotate-[0.5deg]", "-rotate-[1.5deg]", "rotate-[1.5deg]"];
 
 // Una cartulina pegada con cinta. Los tamaños van en cqw para que el precio entre en cualquier ancho de cartulina
-function Paper({ item, index }: { item: WeeklyItem; index: number }) {
+function Paper({ item, index, deA5 }: { item: WeeklyItem; index: number; deA5: boolean }) {
+  const papers = deA5 ? PAPERS_DE_A_5 : PAPERS;
   return (
     <li
-      className={`cartulina @container relative flex min-w-0 grow basis-[calc(50%-0.5rem)] flex-col px-3 pt-5 pb-3 shadow-[0_10px_20px_rgb(43_34_32/0.22)] transition-transform duration-300 sm:px-5 sm:pt-7 sm:pb-4 lg:basis-[calc(25%-1.25rem)] ${PAPERS[index % PAPERS.length]} ${TILTS[index % TILTS.length]}`}
+      className={`cartulina @container relative flex min-w-0 grow basis-[calc(50%-0.5rem)] flex-col px-3 pt-5 pb-3 shadow-[0_10px_20px_rgb(43_34_32/0.22)] transition-transform duration-300 sm:px-5 sm:pt-7 sm:pb-4 ${deA5 ? "lg:basis-[calc(20%-1.25rem)]" : "lg:basis-[calc(25%-1.25rem)]"} ${papers[index % papers.length]} ${TILTS[index % TILTS.length]}`}
     >
       {/* Cinta de papel que sostiene la cartulina en los azulejos */}
       <span
@@ -86,10 +89,10 @@ export default function WeeklyOffers() {
         )}
       </div>
 
-      {/* Las cartulinas crecen hasta llenar su fila: con 6 o con 7 la pared queda siempre completa */}
+      {/* Las cartulinas crecen hasta llenar su fila: con 6, 7, 8 o 10 la pared queda pareja */}
       <ul className="mt-10 flex flex-wrap gap-x-4 gap-y-6 sm:mt-14 lg:gap-x-5 lg:gap-y-8">
-        {weekly.items.map((item, i) => (
-          <Paper key={item.product} item={item} index={i} />
+        {weekly.items.map((item, i, items) => (
+          <Paper key={item.product} item={item} index={i} deA5={items.length > 8} />
         ))}
       </ul>
 

@@ -16,13 +16,15 @@ export type WeeklyOffers = {
 
 export const weeklyOffers: WeeklyOffers | null = {
   items: [
-    { product: "Pulpa de ternera", price: 39000, unit: "los 2 kilos", image: "/ofertas/pulpa-de-ternera.webp" },
-    { product: "Pollo", price: 3950, unit: "el kilo", image: "/ofertas/pollo.webp" },
-    { product: "Suprema", price: 16900, unit: "los 2 kilos", image: "/ofertas/supremas-de-pollo.webp" },
+    { product: "Supremas", price: 18000, unit: "los 2 kilos", image: "/ofertas/supremas-de-pollo.webp" },
     { product: "Cajón de pollo", price: 74000, unit: "el cajón", image: "/ofertas/cajon-de-pollo.webp" },
-    { product: "Bondiola de cerdo", price: 10000, unit: "el kilo", image: "/ofertas/bondiola-de-cerdo.webp" },
-    { product: "Milanesas", price: 27000, unit: "los 2 kilos", image: "/ofertas/milanesas-de-carne.webp" },
-    { product: "Marucha o paleta", price: 27000, unit: "los 2 kilos", image: "/ofertas/marucha.webp" },
-    { product: "Costeleta", price: 27900, unit: "los 2 kilos", image: "/ofertas/costeleta.webp" },
+    { product: "Pollo", price: 3950, unit: "el kilo", image: "/ofertas/pollo.webp" },
+    { product: "Pata muslo", price: 9900, unit: "los 3 kilos", image: "/ofertas/pata-muslo.webp" },
+    { product: "Pulpas de ternera", price: 39000, unit: "los 2 kilos", note: "1 kilo: $20.400", image: "/ofertas/pulpa-de-ternera.webp" },
+    { product: "Milanesas de carne", price: 27000, unit: "los 2 kilos", image: "/ofertas/milanesas-de-carne.webp" },
+    { product: "Pulpas de cerdo", price: 9900, unit: "el kilo", image: "/ofertas/pulpa-de-cerdo.webp" },
+    { product: "Costilla de cerdo", price: 8990, unit: "el kilo", image: "/ofertas/costilla-de-cerdo.webp" },
+    { product: "Costeletas de cerdo", price: 17000, unit: "los 2 kilos", image: "/ofertas/costeleta-de-cerdo.webp" },
+    { product: "Milanesas de cerdo", price: 18000, unit: "los 2 kilos", note: "1 kilo: $10.000", image: "/ofertas/milanesas-de-cerdo.webp" },
   ],
 };

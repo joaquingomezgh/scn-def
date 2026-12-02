@@ -1,7 +1,7 @@
 ---
 name: ofertas-semana
 description: >
-  Carga, cambia o quita las ofertas de la semana de Supercarnes Néstor (una tanda de 6 a 8 productos, sin
+  Carga, cambia o quita las ofertas de la semana de Supercarnes Néstor (una tanda de 6 a 10 productos, sin
   fecha de cierre) y las publica en la web. Usar cuando el usuario dice "/ofertas-semana", "ofertas de la semana",
   "Néstor mandó las ofertas", "cargá las ofertas" o pasa una lista de productos con precios o la foto de un cartel.
 argument-hint: "[lista de ofertas | cambio puntual | ruta de una foto | quitar]"
@@ -25,7 +25,7 @@ Si el dueño promociona **un solo producto**, es `/oferta`, no este comando. Las
 | Campo    | Obligatorio | Ejemplo / regla |
 |----------|-------------|-----------------|
 | `terms`  | no | Por defecto no va: el usuario sacó el renglón "En todas las sucursales o hasta agotar stock". Usarlo sólo si la promo es en algunas sucursales, nombrándolas con `src/data/branches.ts`. |
-| `items`  | sí | Lista de productos, normalmente 6 o 7. Con más de 8 la pared se hace larga: avisá y preguntá si recortar. |
+| `items`  | sí | Lista de productos, normalmente 6 o 7. Con 9 o 10, el escritorio pasa solo a filas de a 5 (10 queda parejo). Con más de 10 la pared se hace larga: avisá y preguntá si recortar. |
 
 Cada elemento de `items`:
 
@@ -34,7 +34,7 @@ Cada elemento de `items`:
 | `product` | sí | `"Vacío"`, `"Pollo entero"`. Con mayúscula inicial y hasta ~22 caracteres: es lo que se lee de lejos. |
 | `price`   | sí | Número entero en pesos, sin puntos: `10900`. |
 | `unit`    | sí | Por defecto `"el kilo"`. Otras: `"la unidad"`, `"la docena"`, `"la bandeja"`. |
-| `note`    | no | Condición corta de hasta ~20 caracteres: `"Llevando 2 kilos"`. Sólo si la dieron. |
+| `note`    | no | Condición corta de hasta ~20 caracteres: `"Llevando 2 kilos"`. Sólo si la dieron. Si el cartel trae dos precios (1 kilo y 2 kilos), el de 2 va en `price` y el otro acá: `"1 kilo: $20.400"`. |
 | `image`   | no | Foto recortada del corte: `"/ofertas/vacio.webp"`. Ver «Fotos de los cortes». |
 
 ## Fotos de los cortes
