@@ -1,0 +1,62 @@
+/* Plantilla de Fiestas para Instagram: copia el estilo de la sección de Fiestas de la web
+   (carmesí oscuro con copitos, Lobster solo en la portada, títulos en Fraunces, detalles en amarillo fluo). */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..800&family=Lobster&display=block");
+
+:root {
+  --carmesi: #a3162e;
+  --carmesi-oscuro: #7e0f22;
+  --tinta: #2b2220;
+  --fluo: #ffec4a;
+  --blanco: #ffffff;
+  --perejil: #2e6b4a;
+  --carbon: #140d0c;
+  --fiesta: "Lobster", "Brush Script MT", cursive;
+  --carta: "Fraunces", Georgia, serif;
+  --marca: "Archivo", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #333; font-family: var(--marca); color: var(--blanco); }
+
+.pieza { position: relative; overflow: hidden; flex: none; }
+.carrusel .pieza { width: 1080px; height: 1350px; }
+.historia { width: 1080px; height: 1920px; }
+
+/* Fondo bordó con copitos, igual que la web pero al doble de tamaño */
+.copitos {
+  background-color: var(--carmesi-oscuro);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='none' stroke='%23fff' stroke-opacity='.09' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M30 18v24M18 30h24M21.5 21.5l17 17M38.5 21.5l-17 17'/%3E%3Cpath d='M90 76v16M82 84h16M84.3 78.3l11.4 11.4M95.7 78.3L84.3 89.7'/%3E%3Ccircle cx='88' cy='26' r='2' fill='%23fff' fill-opacity='.12' stroke='none'/%3E%3Ccircle cx='24' cy='92' r='1.5' fill='%23fff' fill-opacity='.12' stroke='none'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+/* La vitrina del asado: carbón con un dejo de vino arriba */
+.vitrina {
+  background-color: var(--carbon);
+  background-image:
+    radial-gradient(ellipse 70% 38% at 50% 0%, rgb(126 15 34 / 0.5), transparent 75%),
+    linear-gradient(180deg, #1c1211 0%, #120b0a 100%);
+}
+
+.eyebrow { font-family: var(--marca); font-weight: 800; font-size: 26px; letter-spacing: .2em; text-transform: uppercase; color: var(--fluo); }
+.carta { font-family: var(--carta); font-weight: 600; letter-spacing: -0.01em; line-height: 1.02; }
+.fiesta { font-family: var(--fiesta); font-weight: 400; }
+.aviso { font-family: var(--marca); font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+.chip { display: inline-block; background: var(--fluo); color: var(--tinta); font-family: var(--marca); font-weight: 800; font-size: 28px; letter-spacing: .06em; text-transform: uppercase; padding: 10px 22px; border-radius: 6px; }
+
+/* El punto amarillo de "¡Ya podés encargar!" */
+.punto { display: inline-block; width: 30px; height: 30px; border-radius: 50%; background: var(--fluo); box-shadow: 0 0 0 10px rgb(255 236 74 / .25); flex: none; }
+
+/* Renglones de las fechas de cierre, como la carta de la web */
+.fechas { display: grid; gap: 22px; }
+.fechas div { display: flex; align-items: baseline; }
+.fechas dt { font-family: var(--carta); font-style: italic; font-weight: 600; white-space: nowrap; }
+.fechas .puntos { flex: 1; margin: 0 18px; border-bottom: 4px dotted rgb(255 255 255 / .35); transform: translateY(-0.3em); }
+.fechas dd { white-space: nowrap; }
+.fechas dd small { font-family: var(--marca); color: rgb(255 255 255 / .75); }
+.fechas dd b { font-family: var(--carta); font-weight: 600; color: var(--fluo); }
+
+/* Logo en un círculo blanco, como sello */
+.sello { position: absolute; width: 150px; height: 150px; border-radius: 50%; background: var(--carmesi-oscuro); display: grid; place-items: center; box-shadow: 0 6px 24px rgb(0 0 0 / .35); }
+.sello img { width: 118px; }
+
+/* Ramas de la decoración navideña, recortadas en el momento (ver deco.js) */
+.deco { position: absolute; pointer-events: none; filter: drop-shadow(0 10px 18px rgb(0 0 0 / .35)); }

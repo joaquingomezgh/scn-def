@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Plantilla de marca · ejemplo</title>
+<!-- Ejemplo de la identidad de marca (estilo «Toldo»), aprobado el 1/12/2026.
+     Copiá estas piezas en la página del día y cambiá las rutas: desde piezas/AAAA-MM-DD/ son
+     ../../../plantillas/marca.css, ../../../plantillas/marca.js y ../../../../../public/ -->
+<link rel="stylesheet" href="marca.css">
+<style>
+  body { display: flex; gap: 40px; align-items: flex-start; padding: 40px; }
+
+  /* Posteo 4:5: título, tres fichas y pie */
+  .post .texto { position: absolute; left: 80px; right: 80px; top: 395px; text-align: center; }
+  .post .texto .titulo { margin-top: 20px; }
+  .post .ficha { top: 760px; width: 290px; padding-top: 40px; }
+  .post .ficha img { height: 175px; }
+  .post .ficha b { font-size: 40px; margin-top: 20px; }
+  .post .ficha small { font-size: 20px; }
+  .post .f1 { left: 60px; } .post .f2 { left: 395px; } .post .f3 { left: 730px; }
+  .post .pie { top: 1150px; }
+
+  /* Historia con encuesta: título, lugar del sticker, dos fichas y pie (todo dentro de la zona segura) */
+  .historia .texto { position: absolute; left: 80px; right: 80px; top: 560px; text-align: center; }
+  .historia .texto .titulo { margin-top: 20px; }
+  .historia .hueco { top: 900px; }
+  .historia .ficha { top: 1110px; width: 430px; }
+  .historia .ficha img { height: 220px; }
+  .historia .f1 { left: 80px; } .historia .f2 { right: 80px; }
+  .historia .pie { top: 1540px; }
+</style>
+</head>
+<body>
+
+  <section class="pieza post" data-nombre="marca-post">
+    <div class="fondo"></div>
+    <div class="toldo"></div><div class="barra"></div>
+    <div class="sello"></div>
+    <div class="texto">
+      <p class="eyebrow">Para el asado del domingo</p>
+      <h1 class="display titulo">3 cortes que <em>no fallan</em></h1>
+    </div>
+    <div class="ficha f1"><span class="num">1</span><div class="foto"><img class="calco" src="../../../public/ofertas/vacio.webp" alt=""></div><b class="display">Vacío</b><small>Jugoso</small></div>
+    <div class="ficha f2"><span class="num">2</span><div class="foto"><img class="calco" src="../../../public/ofertas/entrana.webp" alt=""></div><b class="display">Entraña</b><small>Tierna</small></div>
+    <div class="ficha f3"><span class="num">3</span><div class="foto"><img class="calco" src="../../../public/ofertas/costilla.webp" alt=""></div><b class="display">Costilla</b><small>Clásica</small></div>
+    <div class="pie">
+      <img class="logo" src="../../../public/logo-supercarnes-nestor.svg" alt="">
+      <p class="datos"><b>Deslizá →</b>San Francisco · Frontera · Devoto</p>
+    </div>
+  </section>
+
+  <section class="pieza historia" data-nombre="marca-historia">
+    <div class="fondo"></div>
+    <div class="toldo"></div><div class="barra"></div>
+    <div class="sello"></div>
+    <div class="texto">
+      <p class="eyebrow">Votá</p>
+      <h1 class="display titulo">¿Vacío o <em>entraña?</em></h1>
+      <p class="bajada">El que nunca falta en tu parrilla.</p>
+    </div>
+    <div class="hueco">acá va el sticker de encuesta</div>
+    <div class="ficha f1"><div class="foto"><img class="calco" src="../../../public/ofertas/vacio.webp" alt=""></div><b class="display">Vacío</b><small>Jugoso</small></div>
+    <div class="ficha f2"><div class="foto"><img class="calco" src="../../../public/ofertas/entrana.webp" alt=""></div><b class="display">Entraña</b><small>Tierna</small></div>
+    <div class="pie">
+      <img class="logo" src="../../../public/logo-supercarnes-nestor.svg" alt="">
+      <p class="datos"><b>Encargá desde la bio</b>San Francisco · Frontera · Devoto</p>
+    </div>
+  </section>
+
+<script src="marca.js"></script>
+</body>
+</html>

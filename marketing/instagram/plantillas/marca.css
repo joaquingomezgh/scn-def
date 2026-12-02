@@ -1,0 +1,99 @@
+/* Plantilla de marca para Instagram: la identidad de todos los días (el estilo «Toldo»).
+   Sale de la web: toldo a rayas rojas y blancas, mármol claro, azulejos, fichas blancas y letra Archivo ancha.
+   La otra identidad es fiestas.css, solo para la campaña de Fiestas. Ejemplo completo en marca-ejemplo.html. */
+@import url("https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=block");
+
+:root {
+  --azulejo: #ffffff;
+  --marmol: #f4f3f0;
+  --tinta: #2b2220;
+  --gris: #6e625d;
+  --linea: #e3dfd9;
+  --carmesi: #a3162e;
+  --carmesi-oscuro: #7e0f22;
+  --perejil: #2e6b4a;
+  --fluo: #ffec4a;
+  --rosado: #f6cfc8;
+  --salmon: #e98a7e;
+  --marca: "Archivo", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #333; font-family: var(--marca); color: var(--tinta); }
+
+.pieza { position: relative; overflow: hidden; flex: none; background: var(--marmol); }
+.carrusel .pieza, .post { width: 1080px; height: 1350px; }
+.historia { width: 1080px; height: 1920px; }
+
+/* Fondo: mármol con grano fino de papel y los azulejos de la web que asoman desde abajo.
+   Va como primer hijo de la pieza: <div class="fondo"></div> */
+.fondo { position: absolute; inset: 0; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .32 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"); }
+.fondo::after { content: ""; position: absolute; inset: 0;
+  background-image: linear-gradient(var(--linea) 2px, transparent 2px), linear-gradient(90deg, var(--linea) 2px, transparent 2px);
+  background-size: 88px 88px; background-position: -4px -4px;
+  -webkit-mask-image: linear-gradient(0deg, #000 0, transparent 55%); mask-image: linear-gradient(0deg, #000 0, transparent 55%); }
+
+/* Toldo gigante con caída de tela y la barra de arriba: <div class="toldo"></div><div class="barra"></div>.
+   --alto es la tela antes del festón: 330px en posteos, 440px en historias */
+.toldo { position: absolute; left: 0; right: 0; top: 0; --alto: 330px;
+  filter: drop-shadow(0 2px 0 #cfc8c0) drop-shadow(0 12px 16px rgb(43 34 32 / .14)); }
+.historia .toldo { --alto: 440px; }
+.toldo::before {
+  --ancho: 120px;
+  content: ""; display: block; height: var(--alto);
+  background:
+    linear-gradient(180deg, rgb(43 34 32 / .28) 0, transparent 46px),
+    linear-gradient(0deg, rgb(43 34 32 / .14) 0, transparent 90px),
+    repeating-linear-gradient(90deg, rgb(43 34 32 / .10) 0, transparent 26px, transparent calc(var(--ancho) - 26px), rgb(43 34 32 / .10) var(--ancho)),
+    repeating-linear-gradient(90deg, var(--carmesi) 0 var(--ancho), var(--azulejo) var(--ancho) calc(var(--ancho) * 2));
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--ancho) / 2 + 1px) no-repeat,
+    radial-gradient(circle at 50% 0, #000 calc(var(--ancho) / 2), transparent calc(var(--ancho) / 2 + .5px)) bottom / var(--ancho) calc(var(--ancho) / 2) repeat-x;
+}
+.barra { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: linear-gradient(180deg, #5a0a18, var(--carmesi-oscuro)); z-index: 2; }
+
+/* Sello redondo con el lema, colgado del borde del toldo. <div class="sello"></div> y marca.js lo dibuja */
+.sello { position: absolute; width: 210px; height: 210px; border-radius: 50%; background: var(--marmol);
+  box-shadow: 0 0 0 8px var(--marmol), 0 16px 30px rgb(43 34 32 / .18); transform: rotate(-12deg); z-index: 3; }
+.sello svg { width: 100%; height: 100%; display: block; }
+.post .sello { right: 56px; top: 210px; width: 180px; height: 180px; }
+.historia .sello { right: 60px; top: 330px; }
+
+/* Textos */
+.display { font-family: var(--marca); font-variation-settings: "wdth" 125; font-weight: 800; letter-spacing: -0.015em; line-height: 1.02; }
+.titulo { font-size: 104px; color: var(--tinta); }
+.titulo em { font-style: normal; color: var(--carmesi); }
+.eyebrow { display: flex; align-items: center; justify-content: center; gap: 22px; font-weight: 800; font-size: 26px; letter-spacing: .2em; text-transform: uppercase; color: var(--carmesi); }
+.eyebrow::before, .eyebrow::after { content: ""; width: 70px; height: 3px; background: currentColor; opacity: .5; }
+.bajada { font-size: 32px; color: var(--gris); margin-top: 22px; }
+
+/* Ficha de un corte: tarjeta blanca con filo rojo, número opcional y piso de sombra.
+   <div class="ficha"><span class="num">1</span><div class="foto"><img class="calco" src="..."></div><b class="display">Vacío</b><small>Jugoso</small></div> */
+.ficha { position: absolute; background: #fff; border-top: 8px solid var(--carmesi); text-align: center; padding: 44px 24px 30px;
+  box-shadow: 0 1px 0 var(--linea), 0 24px 44px rgb(43 34 32 / .10); }
+.ficha .foto { position: relative; }
+.ficha .foto::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: -10px; height: 22px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(43 34 32 / .22), transparent); }
+.ficha img { position: relative; z-index: 1; width: 100%; height: 250px; object-fit: contain; object-position: bottom; }
+.ficha b { display: block; font-size: 50px; margin-top: 24px; }
+.ficha small { display: block; font-size: 24px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gris); margin-top: 8px; }
+.ficha .num { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 72px; height: 72px; border-radius: 50%;
+  background: var(--carmesi); color: #fff; font-weight: 900; font-size: 34px; display: grid; place-items: center; border: 6px solid var(--marmol); }
+
+/* El corte recortado como calcomanía con borde blanco */
+.calco { filter: drop-shadow(6px 0 0 #fff) drop-shadow(-6px 0 0 #fff) drop-shadow(0 6px 0 #fff) drop-shadow(0 -6px 0 #fff) drop-shadow(0 12px 16px rgb(43 34 32 / .28)); }
+
+/* Pie: filete, logo de letras a la izquierda y el pedido con las ciudades a la derecha */
+.pie { position: absolute; left: 80px; right: 80px; display: flex; align-items: center; justify-content: space-between; padding-top: 30px; border-top: 2px solid var(--linea); }
+.pie .logo { width: 250px; display: block; }
+.pie .datos { text-align: right; font-size: 26px; font-weight: 700; color: var(--gris); line-height: 1.5; }
+.pie .datos b { display: block; color: var(--carmesi); font-size: 32px; font-weight: 800; }
+
+/* Guía del lugar para un sticker: solo para ubicar las cosas, se borra antes de renderizar la pieza final */
+.hueco { position: absolute; left: 80px; right: 80px; height: 150px; border: 4px dashed rgb(110 98 93 / .35); border-radius: 24px;
+  display: grid; place-items: center; font-size: 28px; color: var(--gris); }
+
+/* Extras de la web para cuando hagan falta: cartelito fluo y botón rojo */
+.fluo { display: inline-block; background: var(--fluo); color: var(--tinta); font-weight: 900; text-transform: uppercase; padding: 6px 20px; box-shadow: 0 4px 8px rgb(43 34 32 / .25); transform: rotate(-2deg); }
+.boton { display: inline-flex; align-items: center; gap: 16px; border-radius: 999px; background: var(--carmesi); color: #fff; font-weight: 700; font-size: 36px; padding: 26px 44px; }
