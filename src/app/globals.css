@@ -39,27 +39,58 @@ body {
   background-size: 44px 44px;
 }
 
-/* Toldo a rayas con borde festoneado. La sombra va en el contenedor porque la máscara recorta la propia */
+/* En el hero la pared se aclara detrás del texto, para que las juntas no crucen las letras */
+.azulejos-hero {
+  background-image:
+    radial-gradient(ellipse 48% 62% at 22% 48%, var(--color-azulejo) 30%, transparent 72%),
+    linear-gradient(var(--color-linea) 1px, transparent 1px),
+    linear-gradient(90deg, var(--color-linea) 1px, transparent 1px);
+  background-size: auto, 44px 44px, 44px 44px;
+}
+
+@media (max-width: 1023px) {
+  .azulejos-hero {
+    background-image:
+      radial-gradient(ellipse 90% 45% at 50% 62%, var(--color-azulejo) 40%, transparent 80%),
+      linear-gradient(var(--color-linea) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-linea) 1px, transparent 1px);
+  }
+}
+
+/* Toldo a rayas con borde festoneado. Cada onda queda mitad roja y mitad blanca: el cambio de color
+   cae justo en el centro de la onda. Todo se dibuja desde el medio de la pantalla (una raya roja
+   centrada), así el toldo termina igual a la izquierda y a la derecha en cualquier ancho.
+   La sombra va en el contenedor porque la máscara recorta la propia */
 .toldo {
-  filter: drop-shadow(0 1px 0 #cfc8c0) drop-shadow(0 6px 8px rgb(43 34 32 / 0.1));
+  /* El caño de donde cuelga el toldo */
+  border-top: 6px solid var(--color-carmesi-oscuro);
+  filter: drop-shadow(0 1px 0 #c9c1b8) drop-shadow(0 3px 3px rgb(43 34 32 / 0.08));
   transform-origin: top;
   animation: desplegar 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 .toldo::before {
-  --ancho: 28px;
+  --ancho: 44px; /* lo mismo que un azulejo */
   content: "";
   display: block;
-  height: 48px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--color-carmesi) 0 var(--ancho),
-    var(--color-azulejo) var(--ancho) calc(var(--ancho) * 2)
-  );
+  height: 64px;
+  background:
+    /* La tela se sombrea apenas arriba y abajo, como un toldo que cae */
+    linear-gradient(rgb(43 34 32 / 0.1), transparent 30%, transparent 70%, rgb(43 34 32 / 0.06)),
+    /* Un par de rayas (blanca, roja, blanca) con la roja centrada en la pantalla */
+    linear-gradient(90deg, #faf8f5 0 25%, var(--color-carmesi) 0 75%, #faf8f5 0) 50% 0 /
+      calc(var(--ancho) * 2) 100% repeat-x;
+  /* Las ondas se corren media raya: su centro cae en el borde entre una raya y la otra */
   mask:
     linear-gradient(#000 0 0) top / 100% calc(100% - var(--ancho) / 2 + 1px) no-repeat,
     radial-gradient(circle at 50% 0, #000 calc(var(--ancho) / 2), transparent calc(var(--ancho) / 2 + 0.5px))
-      bottom / var(--ancho) calc(var(--ancho) / 2) repeat-x;
+      calc(50% + var(--ancho) / 2) 100% / var(--ancho) calc(var(--ancho) / 2) repeat-x;
+}
+
+@media (min-width: 640px) {
+  .toldo::before {
+    height: 84px;
+  }
 }
 
 /* El logo apoyado sobre los azulejos: la sombra sigue el contorno del cartel */
@@ -79,90 +110,19 @@ body {
   }
 }
 
-/* Dibujos de cortes en las recetas: el trazo se dibuja al aparecer y el corte larga vapor
-   cuando la ficha está activa (mouse encima, foco o receta abierta) */
-.corte .pieza {
-  transform-box: fill-box;
-  transform-origin: center;
-  transition: transform 400ms cubic-bezier(0.2, 0.8, 0.2, 1);
+/* Foto del plato en las recetas: se acerca apenas cuando la ficha está activa
+   (mouse encima, foco o receta abierta) */
+.ficha .plato {
+  transition: transform 600ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.corte .vapor path {
-  opacity: 0;
-}
-
-.corte.trazar .trazo {
-  stroke-dasharray: 1;
-  animation: trazar 1100ms cubic-bezier(0.4, 0, 0.2, 1) both;
-}
-
-.corte.trazar .relleno {
-  animation: rellenar 500ms 700ms ease-out both;
-}
-
-.corte.trazar .trazo.relleno {
-  animation:
-    trazar 1100ms cubic-bezier(0.4, 0, 0.2, 1) both,
-    rellenar 500ms 700ms ease-out both;
-}
-
-.corte.trazar .trazo.detalle {
-  animation-delay: 900ms;
-  animation-duration: 700ms;
-}
-
-.ficha:is(:hover, :focus-within, :has(details[open])) .corte .pieza {
-  transform: scale(1.05) rotate(-3deg);
-}
-
-.ficha:is(:hover, :focus-within, :has(details[open])) .corte .vapor path {
-  animation: vapor 1800ms var(--retraso, 0s) ease-in-out infinite;
-}
-
-.corte .vapor path:nth-child(2) {
-  --retraso: 500ms;
-}
-
-.corte .vapor path:nth-child(3) {
-  --retraso: 1000ms;
-}
-
-@keyframes trazar {
-  from {
-    stroke-dashoffset: 1;
-  }
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes rellenar {
-  from {
-    fill-opacity: 0;
-  }
-}
-
-@keyframes vapor {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  40% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(-8px);
-  }
+.ficha:is(:hover, :focus-within, :has(details[open])) .plato {
+  transform: scale(1.05);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .corte .pieza {
+  .ficha .plato {
     transition: none;
-  }
-
-  .ficha .corte .vapor path {
-    animation: none;
   }
 }
 

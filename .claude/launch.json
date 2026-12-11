@@ -12,6 +12,12 @@
       "runtimeExecutable": "npx",
       "runtimeArgs": ["opennextjs-cloudflare", "preview", "--port", "8787"],
       "port": 8787
+    },
+    {
+      "name": "local-prod",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "start", "-p", "3002"],
+      "port": 3002
     }
   ]
 }
