@@ -31,12 +31,12 @@ export default function Hero() {
             </span>
           </h1>
 
-          {/* Lo primero que tiene que leer el cliente: las prioridades de la casa */}
-          <p className="mt-6 max-w-[34ch] text-xl leading-snug font-semibold text-tinta sm:mt-8 sm:text-2xl">
-            Nuestra prioridad es la calidad, la atención y la higiene.
-          </p>
-          {/* En el celular van en tres columnas con el sello arriba; desde tablet, en fila */}
-          <ul aria-hidden className="mt-5 grid grid-cols-3 gap-2 sm:flex sm:gap-8">
+          {/* Las prioridades de la casa, solo con los sellos.
+              En el celular van en tres columnas con el sello arriba; desde tablet, en fila */}
+          <ul
+            aria-label="Nuestras prioridades"
+            className="mt-7 grid grid-cols-3 gap-2 sm:mt-9 sm:flex sm:gap-8"
+          >
             {sellos.map(({ label, Icon }) => (
               <li key={label} className="flex flex-col items-center gap-2 sm:flex-row sm:gap-2.5">
                 <span className="grid size-11 place-items-center rounded-full border-2 border-carmesi bg-azulejo text-carmesi outline outline-1 outline-offset-2 outline-carmesi sm:size-12">
