@@ -33,6 +33,7 @@ Este sitio web es una **landing page y hub digital para Supercarnes Néstor**, u
   - `public/ofertas/<mismo-nombre>.webp`: la versión recortada sin fondo, mejorada y lista para la web. Cada oferta la usa con `image: "/ofertas/vacio.webp"`.
   - Para procesar fotos nuevas: `marketing/procesar-cortes.py` (las instrucciones están en su encabezado). Revisá cada recorte antes de usarlo.
   - Si un producto no tiene foto, la cartulina se muestra sin imagen. No borres fotos de la biblioteca aunque hoy no estén en oferta.
+- **Recetas:** datos en `src/data/recipes.ts`. Cada una lleva una foto entera del plato terminado (horizontal 4:3) en `public/recetas/<nombre>.webp`, que sale de `marketing/recetas-fotos/`. Las fotos se generan con IA, con el mismo pedido de estilo para todas (luz cálida de costado, mesa de madera, fondo oscuro, sin texto ni personas).
 - **Sección de Fiestas:** productos para encargar, cuenta regresiva y horario del 24 y el 31 en `src/data/holidays.ts`. Desaparece sola al pasar `endsAt`. Usa fotos enteras de platos (sin recortar) en `public/fiestas/`, que salen de `marketing/fiestas-fotos/`. Los cortes del asado (`grill` en el mismo archivo) usan los recortes de la biblioteca de cortes. Mesa y asado son vidriera: se encarga todo junto con un solo botón de WhatsApp, siempre con el aviso de esperar la respuesta de la sucursal. Lobster va solo en la portada; los títulos de la sección usan Fraunces (`font-carta`).
 
 ## 6. Hosting y Ramas

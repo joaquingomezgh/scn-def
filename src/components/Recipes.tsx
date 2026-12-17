@@ -1,5 +1,5 @@
 import { ChefHat, ChevronDown, Clock, CookingPot, Flame, FlameKindling, Scale, Users } from "lucide-react";
-import CutArt from "@/components/CutArt";
+import Image from "next/image";
 import { recipes } from "@/data/recipes";
 
 const methods = {
@@ -64,16 +64,20 @@ export default function Recipes() {
                 key={r.slug}
                 className="ficha row-span-5 grid grid-rows-subgrid content-start gap-y-0 border border-linea bg-azulejo"
               >
-                {/* Cabecera de la ficha: método de cocción y el dibujo del corte que se usa */}
-                <div className="bg-carmesi p-5 text-white">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-semibold text-carmesi">
+                {/* Cabecera de la ficha: foto del plato, método de cocción y el corte que se usa */}
+                <div className="relative aspect-[4/3] overflow-hidden bg-carmesi">
+                  <Image
+                    src={r.image}
+                    alt={r.title}
+                    fill
+                    sizes="(min-width: 1024px) 352px, (min-width: 640px) 50vw, 100vw"
+                    className="plato object-cover"
+                  />
+                  <span className="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-semibold text-carmesi shadow-sm">
                     <Icon size={15} aria-hidden />
                     {label}
                   </span>
-                  <div className="mt-2 flex justify-center">
-                    <CutArt art={r.art} />
-                  </div>
-                  <p className="mt-2 text-sm text-white/85">
+                  <p className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent px-5 pt-10 pb-4 text-sm text-white/85">
                     Corte: <span className="font-semibold text-white">{r.cut}</span>
                   </p>
                 </div>

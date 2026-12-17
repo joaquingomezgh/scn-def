@@ -1,16 +1,15 @@
 // Recetas de la casa: cada una indica qué corte pedir y cuánto llevar en el mostrador
 // TODO: validar recetas, tiempos y cantidades con la marca
 
-// Dibujos disponibles en CutArt: uno por cada corte que usan las recetas
-export type CutArtId = "ojo" | "matambre" | "vacio" | "cuadril" | "entrana" | "osobuco";
+// Fotos de los platos: originales en marketing/recetas-fotos, versión web en public/recetas
 
 export type Recipe = {
   slug: string;
   title: string;
   method: "parrilla" | "horno" | "olla";
-  // Corte que se pide y su dibujo
+  // Corte que se pide y la foto del plato terminado
   cut: string;
-  art: CutArtId;
+  image: string;
   description: string;
   time: string;
   servings: string;
@@ -26,7 +25,7 @@ export const recipes: Recipe[] = [
     title: "Ojo de bife con chimichurri de la casa",
     method: "parrilla",
     cut: "Ojo de bife",
-    art: "ojo",
+    image: "/recetas/ojo-de-bife.webp",
     description:
       "Bifes gruesos, sellados a fuego fuerte y terminados con el chimichurri que preparamos en el local.",
     time: "30 min",
@@ -51,7 +50,7 @@ export const recipes: Recipe[] = [
     title: "Vacío crocante a la parrilla",
     method: "parrilla",
     cut: "Vacío",
-    art: "vacio",
+    image: "/recetas/vacio.webp",
     description:
       "Cocción lenta del lado de la grasa hasta que la piel queda dorada y el interior jugoso.",
     time: "2 h 30 min",
@@ -70,7 +69,7 @@ export const recipes: Recipe[] = [
     title: "Matambrito de cerdo a la pizza",
     method: "horno",
     cut: "Matambrito de cerdo",
-    art: "matambre",
+    image: "/recetas/matambrito-pizza.webp",
     description:
       "Tierno y rendidor: se dora en el horno y se termina con salsa, muzzarella y orégano.",
     time: "50 min",
@@ -95,7 +94,7 @@ export const recipes: Recipe[] = [
     title: "Colita de cuadril al horno con papas",
     method: "horno",
     cut: "Colita de cuadril",
-    art: "cuadril",
+    image: "/recetas/colita-de-cuadril.webp",
     description: "Dorada en sartén y terminada en el horno sobre papas que se cocinan en su jugo.",
     time: "1 h 15 min",
     servings: "4 personas",
@@ -119,7 +118,7 @@ export const recipes: Recipe[] = [
     title: "Entraña con salsa criolla",
     method: "parrilla",
     cut: "Entraña",
-    art: "entrana",
+    image: "/recetas/entrana.webp",
     description: "Rápida, sabrosa y bien a punto. La pedimos limpia para que vaya directo al fuego.",
     time: "25 min",
     servings: "3 personas",
@@ -140,7 +139,7 @@ export const recipes: Recipe[] = [
     title: "Osobuco braseado al malbec",
     method: "olla",
     cut: "Osobuco",
-    art: "osobuco",
+    image: "/recetas/osobuco.webp",
     description:
       "Cocción larga en vino tinto hasta que la carne se separa del hueso. Ideal para los días fríos.",
     time: "3 h",
